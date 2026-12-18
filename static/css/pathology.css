@@ -4198,3 +4198,13 @@ hr, .divider { border-color:#d1d3d5; }
 @media print {
   .topbar,.btn,button,.modal { box-shadow:none!important; }
 }
+
+
+/* Optional DOB age-calculation helper text */
+.field-hint {
+    display: block;
+    margin-top: 5px;
+    color: #707b84;
+    font-size: 10px;
+    line-height: 1.4;
+}
