@@ -4307,357 +4307,102 @@ hr, .divider { border-color:#d1d3d5; }
     .ogtt-note { margin-top: 3px; font-size: 8.5px; line-height: 1.25; }
 }
 
-/* Tight report spacing: keep result tables, interpretation and notes visually connected */
-.report-section {
-    margin-bottom: 7px;
-}
-.report-table-wrapper {
-    margin: 0;
-}
-.remarks-box {
-    margin-top: 5px;
-}
-.remarks-title {
-    padding: 4px 7px;
-}
-.remarks-content {
-    padding: 4px 7px;
-    min-height: 0;
-    line-height: 1.3;
-}
-.ogtt-interpretation {
-    margin: 0;
-    padding: 0;
-    line-height: 1.18;
-}
-.ogtt-interpretation-title {
-    margin: 0 0 2px;
-    padding: 0;
-    line-height: 1.15;
-}
-.ogtt-table-wrap,
-.ogtt-interpretation-table {
-    margin: 0;
-}
-.ogtt-interpretation-table th,
-.ogtt-interpretation-table td {
-    padding: 2px 3px;
-    line-height: 1.15;
-}
-.ogtt-note {
-    margin: 2px 0 0;
-    padding: 0;
-    line-height: 1.2;
-}
-@media print {
-    .report-section { margin-bottom: 5px !important; }
-    .report-table-wrapper { margin: 0 !important; }
-    .remarks-box { margin-top: 3px !important; }
-    .remarks-title { padding: 3px 6px !important; }
-    .remarks-content {
-        padding: 3px 6px !important;
-        min-height: 0 !important;
-        line-height: 1.2 !important;
-    }
-    .ogtt-interpretation-title { margin-bottom: 1px !important; }
-    .ogtt-interpretation-table th,
-    .ogtt-interpretation-table td { padding: 1px 3px !important; }
-    .ogtt-note { margin-top: 1px !important; line-height: 1.15 !important; }
-}
-
-/* Final OGTT spacing correction: remove blank-line expansion and collapse all gaps */
+/* Compact report layout and OGTT interpretation spacing */
 #previewSections .report-section {
-    margin: 0 !important;
-    padding: 0 !important;
+    margin-bottom: 4px !important;
 }
 #previewSections .report-table-wrapper {
     margin: 0 !important;
-    padding: 0 !important;
 }
 #previewRemarksBox {
-    margin-top: 2px !important;
+    margin: 3px 0 0 !important;
     padding: 0 !important;
 }
 #previewRemarksBox .remarks-title {
     margin: 0 !important;
-    padding: 2px 5px !important;
-    line-height: 1.1 !important;
+    padding: 3px 6px !important;
+    line-height: 1.15 !important;
 }
 #previewRemarksBox .remarks-content {
     margin: 0 !important;
-    padding: 2px 5px !important;
+    padding: 3px 6px !important;
     min-height: 0 !important;
-    line-height: 1.12 !important;
+    line-height: 1.2 !important;
 }
-#previewRemarks .ogtt-interpretation,
-#previewRemarks .ogtt-table-wrap,
-#previewRemarks .ogtt-interpretation-table,
-#previewRemarks .ogtt-note {
-    margin-block: 0 !important;
-}
-#previewRemarks .ogtt-interpretation-title {
-    margin: 0 0 1px !important;
-    padding: 0 !important;
-    line-height: 1.05 !important;
-}
-#previewRemarks .ogtt-interpretation-table th,
-#previewRemarks .ogtt-interpretation-table td {
-    padding: 1px 2px !important;
-    line-height: 1.05 !important;
-}
-#previewRemarks .ogtt-note {
-    margin-top: 1px !important;
-    line-height: 1.08 !important;
-}
-@media print {
-    #previewSections .report-section { margin: 0 !important; }
-    #previewRemarksBox { margin-top: 1px !important; }
-    #previewRemarksBox .remarks-title,
-    #previewRemarksBox .remarks-content { padding: 1px 4px !important; }
-    #previewRemarks .ogtt-interpretation-title { margin-bottom: 0 !important; }
-    #previewRemarks .ogtt-interpretation-table th,
-    #previewRemarks .ogtt-interpretation-table td { padding: 0 2px !important; }
-    #previewRemarks .ogtt-note { margin-top: 0 !important; line-height: 1.05 !important; }
-}
-
-/* Remove the visible blank gaps around OGTT text and its table (do not change font sizes) */
 #previewRemarks .ogtt-interpretation {
     display: block !important;
     margin: 0 !important;
     padding: 0 !important;
-    line-height: 1 !important;
-}
-#previewRemarks .ogtt-interpretation-title {
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 1 !important;
-}
-#previewRemarks .ogtt-table-wrap {
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 0 !important;
-}
-#previewRemarks .ogtt-interpretation-table {
-    display: table !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-collapse: collapse !important;
-    border-spacing: 0 !important;
-    vertical-align: top !important;
-}
-#previewRemarks .ogtt-interpretation-table thead,
-#previewRemarks .ogtt-interpretation-table tbody,
-#previewRemarks .ogtt-interpretation-table tr {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-#previewRemarks .ogtt-interpretation-table th,
-#previewRemarks .ogtt-interpretation-table td {
-    vertical-align: middle !important;
-}
-#previewRemarks .ogtt-note {
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 1.08 !important;
-}
-@media print {
-    #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation-title,
-    #previewRemarks .ogtt-table-wrap,
-    #previewRemarks .ogtt-note {
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-}
-
-/* Visibility correction for OGTT interpretation text and values */
-#previewRemarks .ogtt-interpretation,
-#previewRemarks .ogtt-interpretation-title,
-#previewRemarks .ogtt-table-wrap,
-#previewRemarks .ogtt-note {
-    color: #202428 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    text-indent: 0 !important;
-    line-height: 1.25 !important;
-}
-#previewRemarks .ogtt-interpretation-title {
-    font-weight: 800 !important;
-    min-height: 1em !important;
-}
-#previewRemarks .ogtt-table-wrap {
-    line-height: normal !important;
-}
-#previewRemarks .ogtt-interpretation-table {
-    color: #202428 !important;
-    line-height: 1.25 !important;
-}
-#previewRemarks .ogtt-interpretation-table th,
-#previewRemarks .ogtt-interpretation-table td {
-    color: #202428 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    line-height: 1.25 !important;
-}
-#previewRemarks .ogtt-note {
-    display: block !important;
-    min-height: 1em !important;
-    margin-top: 1px !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    line-height: 1.25 !important;
-}
-@media print {
-    #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation-title,
-    #previewRemarks .ogtt-table-wrap,
-    #previewRemarks .ogtt-interpretation-table,
-    #previewRemarks .ogtt-interpretation-table th,
-    #previewRemarks .ogtt-interpretation-table td,
-    #previewRemarks .ogtt-note {
-        color: #202428 !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        line-height: 1.2 !important;
-    }
-}
-
-/* Final OGTT layout: single-line spacing; improve contrast without enlarging text */
-#previewRemarks .ogtt-interpretation,
-#previewRemarks .ogtt-interpretation-title,
-#previewRemarks .ogtt-table-wrap,
-#previewRemarks .ogtt-interpretation-table,
-#previewRemarks .ogtt-interpretation-table th,
-#previewRemarks .ogtt-interpretation-table td,
-#previewRemarks .ogtt-note {
     color: #171b1f !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    line-height: 1 !important;
-}
-#previewRemarks .ogtt-interpretation,
-#previewRemarks .ogtt-interpretation-title,
-#previewRemarks .ogtt-table-wrap,
-#previewRemarks .ogtt-note {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    font-size: 9.5px !important;
+    line-height: 1.15 !important;
 }
 #previewRemarks .ogtt-interpretation-title {
-    font-weight: 700 !important;
-}
-#previewRemarks .ogtt-interpretation-table {
-    margin: 0 !important;
-    border-collapse: collapse !important;
-    border-spacing: 0 !important;
-}
-#previewRemarks .ogtt-interpretation-table th,
-#previewRemarks .ogtt-interpretation-table td {
-    padding: 0 2px !important;
-}
-#previewRemarks .ogtt-note {
-    margin-top: 0 !important;
-}
-@media print {
-    #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation-title,
-    #previewRemarks .ogtt-table-wrap,
-    #previewRemarks .ogtt-interpretation-table,
-    #previewRemarks .ogtt-interpretation-table th,
-    #previewRemarks .ogtt-interpretation-table td,
-    #previewRemarks .ogtt-note {
-        line-height: 1 !important;
-    }
-    #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation-title,
-    #previewRemarks .ogtt-table-wrap,
-    #previewRemarks .ogtt-note {
-        margin: 0 !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-    }
-    #previewRemarks .ogtt-interpretation-table th,
-    #previewRemarks .ogtt-interpretation-table td {
-        padding: 0 2px !important;
-    }
-}
-
-
-/* OGTT: enforce compact single-line rhythm across every nested element */
-#previewRemarks .ogtt-interpretation,
-#previewRemarks .ogtt-interpretation * {
-    box-sizing: border-box !important;
-    line-height: 1.1 !important;
-}
-#previewRemarks .ogtt-interpretation {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0 !important;
+    display: block !important;
     margin: 0 !important;
     padding: 0 !important;
-}
-#previewRemarks .ogtt-interpretation > *,
-#previewRemarks .ogtt-interpretation > * > *,
-#previewRemarks .ogtt-interpretation-table thead,
-#previewRemarks .ogtt-interpretation-table tbody,
-#previewRemarks .ogtt-interpretation-table tr {
-    margin-block: 0 !important;
-    padding-block: 0 !important;
-}
-#previewRemarks .ogtt-interpretation-title {
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    color: #171b1f !important;
+    font-size: 9.5px !important;
     font-weight: 700 !important;
+    line-height: 1.15 !important;
 }
 #previewRemarks .ogtt-table-wrap {
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-    line-height: 1.1 !important;
+    line-height: 1.15 !important;
 }
 #previewRemarks .ogtt-interpretation-table {
+    width: 100% !important;
     margin: 0 !important;
+    padding: 0 !important;
     border-collapse: collapse !important;
     border-spacing: 0 !important;
-    line-height: 1.1 !important;
+    color: #171b1f !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
 }
 #previewRemarks .ogtt-interpretation-table th,
 #previewRemarks .ogtt-interpretation-table td {
-    padding: 1px 2px !important;
-    line-height: 1.1 !important;
+    margin: 0 !important;
+    padding: 1px 3px !important;
+    color: #171b1f !important;
+    line-height: 1.15 !important;
     vertical-align: middle !important;
+}
+#previewRemarks .ogtt-interpretation-table th {
+    font-weight: 700 !important;
 }
 #previewRemarks .ogtt-note {
     display: block !important;
-    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
+    color: #171b1f !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
     white-space: normal !important;
-    line-height: 1.1 !important;
 }
 #previewRemarks .ogtt-note br {
     display: none !important;
 }
 @media print {
-    #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation * {
-        line-height: 1.1 !important;
+    #previewSections .report-section {
+        margin-bottom: 3px !important;
+    }
+    #previewRemarksBox {
+        margin-top: 2px !important;
+    }
+    #previewRemarksBox .remarks-title,
+    #previewRemarksBox .remarks-content {
+        padding: 2px 5px !important;
     }
     #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation > *,
+    #previewRemarks .ogtt-interpretation-title,
+    #previewRemarks .ogtt-table-wrap,
     #previewRemarks .ogtt-note {
         margin: 0 !important;
-        padding-block: 0 !important;
+        line-height: 1.15 !important;
     }
     #previewRemarks .ogtt-interpretation-table th,
     #previewRemarks .ogtt-interpretation-table td {
