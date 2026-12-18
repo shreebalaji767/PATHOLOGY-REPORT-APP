@@ -4472,3 +4472,58 @@ hr, .divider { border-color:#d1d3d5; }
         padding: 0 !important;
     }
 }
+
+/* Visibility correction for OGTT interpretation text and values */
+#previewRemarks .ogtt-interpretation,
+#previewRemarks .ogtt-interpretation-title,
+#previewRemarks .ogtt-table-wrap,
+#previewRemarks .ogtt-note {
+    color: #202428 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    text-indent: 0 !important;
+    line-height: 1.25 !important;
+}
+#previewRemarks .ogtt-interpretation-title {
+    font-weight: 800 !important;
+    min-height: 1em !important;
+}
+#previewRemarks .ogtt-table-wrap {
+    line-height: normal !important;
+}
+#previewRemarks .ogtt-interpretation-table {
+    color: #202428 !important;
+    line-height: 1.25 !important;
+}
+#previewRemarks .ogtt-interpretation-table th,
+#previewRemarks .ogtt-interpretation-table td {
+    color: #202428 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    line-height: 1.25 !important;
+}
+#previewRemarks .ogtt-note {
+    display: block !important;
+    min-height: 1em !important;
+    margin-top: 1px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.25 !important;
+}
+@media print {
+    #previewRemarks .ogtt-interpretation,
+    #previewRemarks .ogtt-interpretation-title,
+    #previewRemarks .ogtt-table-wrap,
+    #previewRemarks .ogtt-interpretation-table,
+    #previewRemarks .ogtt-interpretation-table th,
+    #previewRemarks .ogtt-interpretation-table td,
+    #previewRemarks .ogtt-note {
+        color: #202428 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        line-height: 1.2 !important;
+    }
+}
