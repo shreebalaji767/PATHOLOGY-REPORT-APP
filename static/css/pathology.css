@@ -1764,7 +1764,7 @@ textarea {
         14px;
 
     line-height:
-        1.5;
+        1.0;
 
 }
 
@@ -4414,7 +4414,7 @@ hr, .divider { border-color:#d1d3d5; }
 /* Interpretation: exactly one compact line interval, with no blank paragraph gaps. */
 #previewRemarksBox .remarks-content,
 #previewRemarksBox .remarks-content * {
-    line-height: 1.15 !important;
+    line-height: 1.0 !important;
 }
 #previewRemarksBox .remarks-content p,
 #previewRemarksBox .remarks-content ul,
@@ -4429,7 +4429,7 @@ hr, .divider { border-color:#d1d3d5; }
 @media print {
     #previewRemarksBox .remarks-content,
     #previewRemarksBox .remarks-content * {
-        line-height: 1.15 !important;
+        line-height: 1.0 !important;
     }
     #previewRemarksBox .remarks-content p,
     #previewRemarksBox .remarks-content ul,
