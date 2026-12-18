@@ -4438,3 +4438,75 @@ hr, .divider { border-color:#d1d3d5; }
         margin-block: 0 !important;
     }
 }
+
+
+/* Single line spacing for EVERY test-specific interpretation and remarks block.
+   Applies consistently in report preview and printed/PDF output. */
+.test-remarks-report-cell,
+.test-remarks-report-cell *,
+.b12-interpretation-cell,
+.b12-interpretation-cell *,
+.ogtt-interpretation,
+.ogtt-interpretation *,
+#previewRemarksBox .remarks-content,
+#previewRemarksBox .remarks-content * {
+    line-height: 1.0 !important;
+}
+.test-remarks-report-cell p,
+.test-remarks-report-cell ul,
+.test-remarks-report-cell ol,
+.test-remarks-report-cell div,
+.b12-interpretation-cell p,
+.b12-interpretation-cell ul,
+.b12-interpretation-cell ol,
+.b12-interpretation-cell div,
+.ogtt-interpretation p,
+.ogtt-interpretation ul,
+.ogtt-interpretation ol,
+.ogtt-interpretation div,
+#previewRemarksBox .remarks-content p,
+#previewRemarksBox .remarks-content ul,
+#previewRemarksBox .remarks-content ol,
+#previewRemarksBox .remarks-content div {
+    margin-block: 0 !important;
+}
+.test-remarks-report-cell ul,
+.test-remarks-report-cell ol,
+.b12-interpretation-cell ul,
+.b12-interpretation-cell ol,
+.ogtt-interpretation ul,
+.ogtt-interpretation ol,
+#previewRemarksBox .remarks-content ul,
+#previewRemarksBox .remarks-content ol {
+    padding-block: 0 !important;
+}
+@media print {
+    .test-remarks-report-cell,
+    .test-remarks-report-cell *,
+    .b12-interpretation-cell,
+    .b12-interpretation-cell *,
+    .ogtt-interpretation,
+    .ogtt-interpretation *,
+    #previewRemarksBox .remarks-content,
+    #previewRemarksBox .remarks-content * {
+        line-height: 1.0 !important;
+    }
+    .test-remarks-report-cell p,
+    .test-remarks-report-cell ul,
+    .test-remarks-report-cell ol,
+    .test-remarks-report-cell div,
+    .b12-interpretation-cell p,
+    .b12-interpretation-cell ul,
+    .b12-interpretation-cell ol,
+    .b12-interpretation-cell div,
+    .ogtt-interpretation p,
+    .ogtt-interpretation ul,
+    .ogtt-interpretation ol,
+    .ogtt-interpretation div,
+    #previewRemarksBox .remarks-content p,
+    #previewRemarksBox .remarks-content ul,
+    #previewRemarksBox .remarks-content ol,
+    #previewRemarksBox .remarks-content div {
+        margin-block: 0 !important;
+    }
+}
