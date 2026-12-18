@@ -4527,3 +4527,32 @@ hr, .divider { border-color:#d1d3d5; }
         line-height: 1.2 !important;
     }
 }
+
+
+/* Small OGTT text-visibility adjustment only — preserve all spacing */
+#previewRemarks .ogtt-interpretation,
+#previewRemarks .ogtt-interpretation-title {
+    font-size: 10.5px !important;
+    color: #15191c !important;
+}
+#previewRemarks .ogtt-interpretation-table {
+    font-size: 9.5px !important;
+    color: #15191c !important;
+}
+#previewRemarks .ogtt-interpretation-table th,
+#previewRemarks .ogtt-interpretation-table td {
+    font-size: 9.5px !important;
+    color: #15191c !important;
+}
+#previewRemarks .ogtt-note {
+    font-size: 9.5px !important;
+    color: #15191c !important;
+}
+@media print {
+    #previewRemarks .ogtt-interpretation,
+    #previewRemarks .ogtt-interpretation-title { font-size: 10px !important; }
+    #previewRemarks .ogtt-interpretation-table,
+    #previewRemarks .ogtt-interpretation-table th,
+    #previewRemarks .ogtt-interpretation-table td,
+    #previewRemarks .ogtt-note { font-size: 9px !important; }
+}
