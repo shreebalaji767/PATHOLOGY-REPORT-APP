@@ -2974,23 +2974,23 @@ textarea {
     width: 190px;
     min-width: 160px;
     min-height: 48px;
-    padding: 7px 8px;
+    padding: 4px 8px;
     border: 1px solid #d1dbe2;
     border-radius: 6px;
     font: inherit;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1;
     resize: vertical;
     box-sizing: border-box;
 }
 
 .test-remarks-report-cell {
-    padding: 7px 10px;
+    padding: 0 10px;
     text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1;
     background: #fbfcfd;
 }
 
