@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function collectReportData() {
-        const fields = ["patientName","patientId","sampleId","age","gender","mobile","refDoctor","department","collectionDate","collectionTime","reportDate","reportTime","specimen","clinicalHistory","method","remarks"];
+        const fields = ["patientName","patientId","sampleId","age","dateOfBirth","gender","mobile","refDoctor","department","collectionDate","collectionTime","reportDate","reportTime","specimen","clinicalHistory","method","remarks"];
         const data = { fields: {}, sections: getSectionsData() };
         fields.forEach(id => {
             const el = document.getElementById(id);
@@ -421,6 +421,62 @@ document.addEventListener("DOMContentLoaded", () => {
 
         element.textContent =
             value || fallback;
+    }
+
+
+    function calculateExactAge(dateString, referenceDate = new Date()) {
+        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateString || "")) return null;
+
+        const [birthYear, birthMonth, birthDay] = dateString.split("-").map(Number);
+        const birthDate = new Date(Date.UTC(birthYear, birthMonth - 1, birthDay));
+        if (
+            birthDate.getUTCFullYear() !== birthYear ||
+            birthDate.getUTCMonth() !== birthMonth - 1 ||
+            birthDate.getUTCDate() !== birthDay
+        ) return null;
+
+        const today = new Date(Date.UTC(
+            referenceDate.getFullYear(),
+            referenceDate.getMonth(),
+            referenceDate.getDate()
+        ));
+        if (birthDate > today) return null;
+
+        let years = today.getUTCFullYear() - birthYear;
+        let months = today.getUTCMonth() + 1 - birthMonth;
+        let days = today.getUTCDate() - birthDay;
+
+        if (days < 0) {
+            months -= 1;
+            days += new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 0)).getUTCDate();
+        }
+        if (months < 0) {
+            years -= 1;
+            months += 12;
+        }
+
+        return { years, months, days };
+    }
+
+    function formatExactAge(age) {
+        if (!age) return "";
+        return `${age.years} years, ${age.months} months, ${age.days} days`;
+    }
+
+    function syncAgeFromDateOfBirth() {
+        const dob = getValue("dateOfBirth");
+        if (!dob) return getValue("age");
+
+        const calculatedAge = calculateExactAge(dob);
+        const ageInput = document.getElementById("age");
+        if (!calculatedAge) {
+            if (ageInput) ageInput.value = "";
+            return "";
+        }
+
+        const formattedAge = formatExactAge(calculatedAge);
+        if (ageInput) ageInput.value = formattedAge;
+        return formattedAge;
     }
 
 
@@ -1236,14 +1292,23 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
+        const calculatedAgeText = getValue("dateOfBirth")
+            ? syncAgeFromDateOfBirth()
+            : getValue("age");
+
         setText(
             "previewAgeGender",
             [
-                getValue("age"),
+                calculatedAgeText,
                 getValue("gender")
             ]
                 .filter(Boolean)
                 .join(" / ")
+        );
+
+        setText(
+            "previewDateOfBirth",
+            formatDate(getValue("dateOfBirth"))
         );
 
 
@@ -2397,7 +2462,7 @@ This is a clinical interpretation chart for vitamin D (25OH–VitD) levels, deta
 
     document
         .querySelectorAll(
-            "#patientName, #patientId, #sampleId, #age, #gender, #mobile, #refDoctor, #department, #collectionDate, #collectionTime, #reportDate, #reportTime, #specimen, #clinicalHistory, #method, #remarks"
+            "#patientName, #patientId, #sampleId, #age, #dateOfBirth, #gender, #mobile, #refDoctor, #department, #collectionDate, #collectionTime, #reportDate, #reportTime, #specimen, #clinicalHistory, #method, #remarks"
         )
         .forEach(element => {
 
@@ -2415,6 +2480,12 @@ This is a clinical interpretation chart for vitamin D (25OH–VitD) levels, deta
 
 
 
+
+    const dateOfBirthInput = document.getElementById("dateOfBirth");
+    if (dateOfBirthInput) {
+        const today = new Date();
+        dateOfBirthInput.max = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    }
 
     document.addEventListener("input", event => {
         if (event.target.matches("input, textarea, select")) {
