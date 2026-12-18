@@ -4588,3 +4588,79 @@ hr, .divider { border-color:#d1d3d5; }
         padding: 0 2px !important;
     }
 }
+
+
+/* OGTT: enforce compact single-line rhythm across every nested element */
+#previewRemarks .ogtt-interpretation,
+#previewRemarks .ogtt-interpretation * {
+    box-sizing: border-box !important;
+    line-height: 1.1 !important;
+}
+#previewRemarks .ogtt-interpretation {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#previewRemarks .ogtt-interpretation > *,
+#previewRemarks .ogtt-interpretation > * > *,
+#previewRemarks .ogtt-interpretation-table thead,
+#previewRemarks .ogtt-interpretation-table tbody,
+#previewRemarks .ogtt-interpretation-table tr {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+}
+#previewRemarks .ogtt-interpretation-title {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-weight: 700 !important;
+}
+#previewRemarks .ogtt-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.1 !important;
+}
+#previewRemarks .ogtt-interpretation-table {
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    line-height: 1.1 !important;
+}
+#previewRemarks .ogtt-interpretation-table th,
+#previewRemarks .ogtt-interpretation-table td {
+    padding: 1px 2px !important;
+    line-height: 1.1 !important;
+    vertical-align: middle !important;
+}
+#previewRemarks .ogtt-note {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    line-height: 1.1 !important;
+}
+#previewRemarks .ogtt-note br {
+    display: none !important;
+}
+@media print {
+    #previewRemarks .ogtt-interpretation,
+    #previewRemarks .ogtt-interpretation * {
+        line-height: 1.1 !important;
+    }
+    #previewRemarks .ogtt-interpretation,
+    #previewRemarks .ogtt-interpretation > *,
+    #previewRemarks .ogtt-note {
+        margin: 0 !important;
+        padding-block: 0 !important;
+    }
+    #previewRemarks .ogtt-interpretation-table th,
+    #previewRemarks .ogtt-interpretation-table td {
+        padding: 1px 2px !important;
+    }
+}
