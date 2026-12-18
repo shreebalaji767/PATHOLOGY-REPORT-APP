@@ -1850,7 +1850,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 `;
             } else {
-                setText("previewRemarks", remarks);
+                setText("previewRemarks", remarks.replace(/\r\n/g, "\n").replace(/\n[\t ]*\n+/g, "\n"));
             }
 
         } else {
