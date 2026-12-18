@@ -1956,6 +1956,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 ]
             },
 
+            ogtt: {
+                heading: "BIOCHEMISTRY",
+                subheading: "ORAL GLUCOSE TOLERANCE TEST (75 g)",
+                results: [
+                    {
+                        test: "Fasting Plasma Glucose (0 Hour)",
+                        value: "",
+                        unit: "mg/dL",
+                        range: "<100"
+                    },
+                    {
+                        test: "Plasma Glucose (1 Hour)",
+                        value: "",
+                        unit: "mg/dL",
+                        range: "No universally accepted diagnostic cut-off for non-pregnant adults"
+                    },
+                    {
+                        test: "Plasma Glucose (2 Hours)",
+                        value: "",
+                        unit: "mg/dL",
+                        range: "<140"
+                    }
+                ]
+            },
+
             calcium: {
                 heading: "BIOCHEMISTRY",
                 subheading: "SERUM CALCIUM",
@@ -2018,6 +2043,32 @@ document.addEventListener("DOMContentLoaded", () => {
             const method = document.getElementById("method");
             if (specimen) specimen.value = "Plasma";
             if (method) method.value = "Hexokinase";
+        } else if (type === "ogtt") {
+            const specimen = document.getElementById("specimen");
+            const method = document.getElementById("method");
+            const remarks = document.getElementById("remarks");
+            if (specimen) specimen.value = "Fluoride Plasma";
+            if (method) method.value = "Hexokinase";
+            if (remarks && !remarks.value.trim()) {
+                remarks.value = `INTERPRETATION — 75 g ORAL GLUCOSE TOLERANCE TEST
+(For non-pregnant adults; interpret with the laboratory's validated reference intervals and clinical findings.)
+
+2-HOUR PLASMA GLUCOSE:
+• Below 140 mg/dL: Normal glucose tolerance.
+• 140–199 mg/dL: Impaired glucose tolerance (IGT).
+• 200 mg/dL or above: Diabetes mellitus range.
+
+FASTING PLASMA GLUCOSE:
+• Below 100 mg/dL: Normal fasting glucose.
+• 100–125 mg/dL: Impaired fasting glucose (IFG).
+• 126 mg/dL or above: Diabetes mellitus range.
+
+NOTES:
+• The patient should have an overnight fast (at least 8 hours). A 75 g anhydrous glucose load is administered orally; timed samples must be collected as per protocol.
+• The 1-hour result is reported for clinical assessment; the above non-pregnant adult diagnostic categories are based on fasting and 2-hour values.
+• A result in the diabetes range generally requires confirmation on another day unless unequivocal hyperglycemia is present.
+• Pregnancy requires pregnancy-specific OGTT protocol and diagnostic thresholds; do not apply this interpretation to pregnant patients.`;
+            }
         } else if (type === "calcium") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
@@ -2046,6 +2097,7 @@ document.addEventListener("DOMContentLoaded", () => {
         generateReport();
         showToast(
             type === "fpg" ? "Fasting Plasma Glucose template loaded" :
+            type === "ogtt" ? "Oral Glucose Tolerance Test template loaded" :
             type === "calcium" ? "Serum Calcium template loaded" :
             "Template loaded"
         );
