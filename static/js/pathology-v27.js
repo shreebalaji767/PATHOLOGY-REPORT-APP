@@ -425,7 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     function calculateExactAge(dateString, referenceDate = new Date()) {
-        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateString || "")) return null;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString || "")) return null;
 
         const [birthYear, birthMonth, birthDay] = dateString.split("-").map(Number);
         const birthDate = new Date(Date.UTC(birthYear, birthMonth - 1, birthDay));
