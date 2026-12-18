@@ -2050,24 +2050,20 @@ document.addEventListener("DOMContentLoaded", () => {
             if (specimen) specimen.value = "Fluoride Plasma";
             if (method) method.value = "Hexokinase";
             if (remarks && !remarks.value.trim()) {
-                remarks.value = `INTERPRETATION — 75 g ORAL GLUCOSE TOLERANCE TEST
-(For non-pregnant adults; interpret with the laboratory's validated reference intervals and clinical findings.)
+                remarks.value = `INTERPRETATION — ORAL GLUCOSE TOLERANCE TEST (75 g)
 
-2-HOUR PLASMA GLUCOSE:
-• Below 140 mg/dL: Normal glucose tolerance.
-• 140–199 mg/dL: Impaired glucose tolerance (IGT).
-• 200 mg/dL or above: Diabetes mellitus range.
+STATUS                              FASTING PLASMA GLUCOSE       2-HOUR POST-75 g GLUCOSE LOAD
+                                    (mg/dL)                      (mg/dL)
+Normal                              70–100                       70–140
+Impaired fasting glucose            101–125                      70–140
+Impaired glucose tolerance           70–100                       141–199
+Pre-diabetes                        101–125                      141–199
+Diabetes mellitus                   ≥126                         ≥200
 
-FASTING PLASMA GLUCOSE:
-• Below 100 mg/dL: Normal fasting glucose.
-• 100–125 mg/dL: Impaired fasting glucose (IFG).
-• 126 mg/dL or above: Diabetes mellitus range.
+NOTE:
+The diagnosis of diabetes mellitus requires a fasting plasma glucose of ≥126 mg/dL or a random plasma glucose / 2-hour post-glucose value of ≥200 mg/dL on at least two separate occasions.
 
-NOTES:
-• The patient should have an overnight fast (at least 8 hours). A 75 g anhydrous glucose load is administered orally; timed samples must be collected as per protocol.
-• The 1-hour result is reported for clinical assessment; the above non-pregnant adult diagnostic categories are based on fasting and 2-hour values.
-• A result in the diabetes range generally requires confirmation on another day unless unequivocal hyperglycemia is present.
-• Pregnancy requires pregnancy-specific OGTT protocol and diagnostic thresholds; do not apply this interpretation to pregnant patients.`;
+Interpret results in conjunction with clinical findings and the laboratory's validated reference intervals. These criteria are for non-pregnant adults; pregnancy requires pregnancy-specific OGTT criteria.`;
             }
         } else if (type === "calcium") {
             const specimen = document.getElementById("specimen");
