@@ -1805,15 +1805,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const previewRemarks = document.getElementById("previewRemarks");
             const isOgttInterpretation =
-                /^\\s*INTERPRETATION\\s*$/im.test(remarks) &&
+                /^\s*INTERPRETATION\s*$/im.test(remarks) &&
                 /Impaired fasting glucose/i.test(remarks) &&
                 /Impaired glucose tolerance/i.test(remarks);
 
             if (previewRemarks && isOgttInterpretation) {
                 // Keep both OGTT notes, including the non-pregnant-adult qualification.
-                const noteText = (remarks.split(/\\bNOTE:\\s*/i)[1] || "")
+                const noteText = (remarks.split(/\bNOTE:\s*/i)[1] || "")
                     .trim()
-                    .replace(/\\n{2,}/g, "\\n\\n");
+                    .replace(/\n{2,}/g, "\n\n");
 
                 const rows = [
                     ["Normal", "70–100", "70–140"],
@@ -1846,7 +1846,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 </tbody>
                             </table>
                         </div>
-                        <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText).replace(/\\n/g, "<br>")}</div>
+                        <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText).replace(/\n/g, "<br>")}</div>
                     </div>
                 `;
             } else {
