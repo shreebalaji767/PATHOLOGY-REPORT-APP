@@ -4409,3 +4409,35 @@ hr, .divider { border-color:#d1d3d5; }
         padding: 1px 2px !important;
     }
 }
+
+
+/* Interpretation: keep consecutive lines at a single-line interval. */
+#previewRemarksBox .remarks-content,
+#previewRemarksBox .remarks-content * {
+    line-height: 1.2 !important;
+}
+#previewRemarksBox .remarks-content p,
+#previewRemarksBox .remarks-content ul,
+#previewRemarksBox .remarks-content ol,
+#previewRemarksBox .remarks-content div {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+#previewRemarksBox .remarks-content ul,
+#previewRemarksBox .remarks-content ol {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+@media print {
+    #previewRemarksBox .remarks-content,
+    #previewRemarksBox .remarks-content * {
+        line-height: 1.2 !important;
+    }
+    #previewRemarksBox .remarks-content p,
+    #previewRemarksBox .remarks-content ul,
+    #previewRemarksBox .remarks-content ol,
+    #previewRemarksBox .remarks-content div {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
