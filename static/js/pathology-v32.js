@@ -1700,7 +1700,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             tbody.appendChild(row);
 
-                            const testRemarks = String(item.remarks || "").trim();
+                            const testRemarks = String(item.remarks || "")
+                                .replace(/\r\n?/g, "\n")
+                                .replace(/\n[\t ]*\n+/g, "\n")
+                                .trim();
                             if (testRemarks) {
                                 const remarksRow = document.createElement("tr");
                                 remarksRow.className = "test-remarks-report-row";
