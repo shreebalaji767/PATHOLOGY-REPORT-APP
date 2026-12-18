@@ -311,18 +311,24 @@ document.addEventListener("DOMContentLoaded", () => {
             db = await new Promise((resolve, reject) => {
                 const request = indexedDB.open(LEGACY_DB_NAME);
                 let databaseWasMissing = false;
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => {
-                    // Opening a missing legacy database fires onupgradeneeded.
-                    // Its intentional abort is expected and should not be logged.
-                    if (databaseWasMissing) return;
-                    reject(request.error);
-                };
                 request.onupgradeneeded = () => {
+                    // A brand-new database is created when no legacy database exists.
+                    // Let the open complete normally, then close and remove this empty DB.
                     databaseWasMissing = true;
-                    request.transaction.abort();
-                    resolve(null);
                 };
+                request.onsuccess = () => {
+                    const openedDb = request.result;
+                    if (databaseWasMissing) {
+                        openedDb.close();
+                        const deletion = indexedDB.deleteDatabase(LEGACY_DB_NAME);
+                        deletion.onsuccess = () => resolve(null);
+                        deletion.onerror = () => resolve(null);
+                        deletion.onblocked = () => resolve(null);
+                        return;
+                    }
+                    resolve(openedDb);
+                };
+                request.onerror = () => reject(request.error || new Error("Unable to open legacy database"));
             });
             if (!db) {
                 // No old IndexedDB database exists; there is nothing to migrate.
