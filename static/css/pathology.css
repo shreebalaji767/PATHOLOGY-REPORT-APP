@@ -4528,31 +4528,63 @@ hr, .divider { border-color:#d1d3d5; }
     }
 }
 
-
-/* Small OGTT text-visibility adjustment only — preserve all spacing */
+/* Final OGTT layout: single-line spacing; improve contrast without enlarging text */
 #previewRemarks .ogtt-interpretation,
+#previewRemarks .ogtt-interpretation-title,
+#previewRemarks .ogtt-table-wrap,
+#previewRemarks .ogtt-interpretation-table,
+#previewRemarks .ogtt-interpretation-table th,
+#previewRemarks .ogtt-interpretation-table td,
+#previewRemarks .ogtt-note {
+    color: #171b1f !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    line-height: 1 !important;
+}
+#previewRemarks .ogtt-interpretation,
+#previewRemarks .ogtt-interpretation-title,
+#previewRemarks .ogtt-table-wrap,
+#previewRemarks .ogtt-note {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
 #previewRemarks .ogtt-interpretation-title {
-    font-size: 10.5px !important;
-    color: #15191c !important;
+    font-weight: 700 !important;
 }
 #previewRemarks .ogtt-interpretation-table {
-    font-size: 9.5px !important;
-    color: #15191c !important;
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
 }
 #previewRemarks .ogtt-interpretation-table th,
 #previewRemarks .ogtt-interpretation-table td {
-    font-size: 9.5px !important;
-    color: #15191c !important;
+    padding: 0 2px !important;
 }
 #previewRemarks .ogtt-note {
-    font-size: 9.5px !important;
-    color: #15191c !important;
+    margin-top: 0 !important;
 }
 @media print {
     #previewRemarks .ogtt-interpretation,
-    #previewRemarks .ogtt-interpretation-title { font-size: 10px !important; }
+    #previewRemarks .ogtt-interpretation-title,
+    #previewRemarks .ogtt-table-wrap,
     #previewRemarks .ogtt-interpretation-table,
     #previewRemarks .ogtt-interpretation-table th,
     #previewRemarks .ogtt-interpretation-table td,
-    #previewRemarks .ogtt-note { font-size: 9px !important; }
+    #previewRemarks .ogtt-note {
+        line-height: 1 !important;
+    }
+    #previewRemarks .ogtt-interpretation,
+    #previewRemarks .ogtt-interpretation-title,
+    #previewRemarks .ogtt-table-wrap,
+    #previewRemarks .ogtt-note {
+        margin: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    #previewRemarks .ogtt-interpretation-table th,
+    #previewRemarks .ogtt-interpretation-table td {
+        padding: 0 2px !important;
+    }
 }
