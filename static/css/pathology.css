@@ -4208,3 +4208,61 @@ hr, .divider { border-color:#d1d3d5; }
     font-size: 10px;
     line-height: 1.4;
 }
+
+
+/* OGTT interpretation: structured, readable table in preview and print */
+.ogtt-interpretation {
+    margin-top: 2px;
+    width: 100%;
+    color: #1c2833;
+    font-size: 11px;
+    line-height: 1.4;
+}
+.ogtt-interpretation-title {
+    margin-bottom: 7px;
+    font-weight: 800;
+    letter-spacing: .35px;
+}
+.ogtt-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+.ogtt-interpretation-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 10px;
+}
+.ogtt-interpretation-table th,
+.ogtt-interpretation-table td {
+    border: 1px solid #aebbc5;
+    padding: 6px 7px;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.ogtt-interpretation-table th {
+    background: #edf2f6;
+    font-weight: 800;
+}
+.ogtt-interpretation-table th:first-child,
+.ogtt-interpretation-table td:first-child {
+    width: 34%;
+    text-align: left;
+}
+.ogtt-interpretation-table td:not(:first-child) {
+    font-variant-numeric: tabular-nums;
+}
+.ogtt-note {
+    margin-top: 8px;
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.45;
+}
+@media print {
+    .ogtt-table-wrap { overflow: visible; }
+    .ogtt-interpretation-table { font-size: 9px; }
+    .ogtt-interpretation-table th,
+    .ogtt-interpretation-table td { padding: 4px 5px; }
+    .ogtt-note { font-size: 9px; }
+}
