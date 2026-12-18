@@ -1306,10 +1306,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 .join(" / ")
         );
 
+        const dateOfBirth = getValue("dateOfBirth");
         setText(
             "previewDateOfBirth",
-            formatDate(getValue("dateOfBirth"))
+            formatDate(dateOfBirth)
         );
+
+        const dateOfBirthPreview = document.getElementById("previewDateOfBirth");
+        const dateOfBirthRow = dateOfBirthPreview?.closest(".patient-row");
+        if (dateOfBirthRow) {
+            dateOfBirthRow.style.display = dateOfBirth ? "" : "none";
+        }
 
 
         setText(
