@@ -310,13 +310,25 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             db = await new Promise((resolve, reject) => {
                 const request = indexedDB.open(LEGACY_DB_NAME);
+                let databaseWasMissing = false;
                 request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
+                request.onerror = () => {
+                    // Opening a missing legacy database fires onupgradeneeded.
+                    // Its intentional abort is expected and should not be logged.
+                    if (databaseWasMissing) return;
+                    reject(request.error);
+                };
                 request.onupgradeneeded = () => {
+                    databaseWasMissing = true;
                     request.transaction.abort();
-                    reject(new Error("No legacy database"));
+                    resolve(null);
                 };
             });
+            if (!db) {
+                // No old IndexedDB database exists; there is nothing to migrate.
+                localStorage.setItem(marker, "yes");
+                return;
+            }
             if (!db.objectStoreNames.contains("reports")) {
                 db.close();
                 localStorage.setItem(marker, "yes");
