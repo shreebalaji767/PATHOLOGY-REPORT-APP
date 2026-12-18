@@ -1846,7 +1846,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 </tbody>
                             </table>
                         </div>
-                        <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText)}</div>
+                        <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText).replace(/\\n/g, "<br>")}</div>
                     </div>
                 `;
             } else {
