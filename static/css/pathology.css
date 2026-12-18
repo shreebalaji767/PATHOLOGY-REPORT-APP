@@ -4419,3 +4419,56 @@ hr, .divider { border-color:#d1d3d5; }
     #previewRemarks .ogtt-interpretation-table td { padding: 0 2px !important; }
     #previewRemarks .ogtt-note { margin-top: 0 !important; line-height: 1.05 !important; }
 }
+
+/* Remove the visible blank gaps around OGTT text and its table (do not change font sizes) */
+#previewRemarks .ogtt-interpretation {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+#previewRemarks .ogtt-interpretation-title {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+#previewRemarks .ogtt-table-wrap {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+}
+#previewRemarks .ogtt-interpretation-table {
+    display: table !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    vertical-align: top !important;
+}
+#previewRemarks .ogtt-interpretation-table thead,
+#previewRemarks .ogtt-interpretation-table tbody,
+#previewRemarks .ogtt-interpretation-table tr {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#previewRemarks .ogtt-interpretation-table th,
+#previewRemarks .ogtt-interpretation-table td {
+    vertical-align: middle !important;
+}
+#previewRemarks .ogtt-note {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.08 !important;
+}
+@media print {
+    #previewRemarks .ogtt-interpretation,
+    #previewRemarks .ogtt-interpretation-title,
+    #previewRemarks .ogtt-table-wrap,
+    #previewRemarks .ogtt-note {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
