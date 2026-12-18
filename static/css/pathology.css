@@ -4411,33 +4411,30 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* Interpretation: keep consecutive lines at a single-line interval. */
+/* Interpretation: exactly one compact line interval, with no blank paragraph gaps. */
 #previewRemarksBox .remarks-content,
 #previewRemarksBox .remarks-content * {
-    line-height: 1.2 !important;
+    line-height: 1.15 !important;
 }
 #previewRemarksBox .remarks-content p,
 #previewRemarksBox .remarks-content ul,
 #previewRemarksBox .remarks-content ol,
 #previewRemarksBox .remarks-content div {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin-block: 0 !important;
 }
 #previewRemarksBox .remarks-content ul,
 #previewRemarksBox .remarks-content ol {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    padding-block: 0 !important;
 }
 @media print {
     #previewRemarksBox .remarks-content,
     #previewRemarksBox .remarks-content * {
-        line-height: 1.2 !important;
+        line-height: 1.15 !important;
     }
     #previewRemarksBox .remarks-content p,
     #previewRemarksBox .remarks-content ul,
     #previewRemarksBox .remarks-content ol,
     #previewRemarksBox .remarks-content div {
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
+        margin-block: 0 !important;
     }
 }
