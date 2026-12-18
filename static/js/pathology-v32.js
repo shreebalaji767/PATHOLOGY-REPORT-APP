@@ -2746,8 +2746,24 @@ This is a clinical interpretation chart for vitamin D (25OH–VitD) levels, deta
     generateReport();
 
     migrateLegacyReportsOnce().then(async () => {
-        const restored = await loadDraft();
-        if (!restored) updateStorageStatus("Ready for a new report");
+        // Every fresh visit to the report creator starts with a blank report.
+        // Keep saved reports intact; discard only the automatically saved working draft.
+        clearTimeout(draftSaveTimer);
+        const store = readStore();
+        if (store.draft) {
+            store.draft = null;
+            writeStore(store);
+        }
+        updateStorageStatus("Ready for a new report");
         await renderSavedReports();
+    });
+
+    // Browsers may restore this page from the back-forward cache without reloading it.
+    // Treat that as a page revisit too, so an old patient's unsaved data is not shown.
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) {
+            clearTimeout(draftSaveTimer);
+            resetForm(true);
+        }
     });
 });
