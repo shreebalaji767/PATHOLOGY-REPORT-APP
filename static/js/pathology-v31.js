@@ -1916,10 +1916,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Keep any sections already in the report, including manually edited sections.
+            // Preserve meaningful existing sections, but discard the untouched blank starter section.
+            const hasExistingContent = getSectionsData().some(section =>
+                section.heading || section.subheading || section.results.length > 0
+            );
             const combinedSections = [];
-            while (sectionsEditor.firstElementChild) {
-                combinedSections.push(sectionsEditor.removeChild(sectionsEditor.firstElementChild));
+            if (hasExistingContent) {
+                while (sectionsEditor.firstElementChild) {
+                    combinedSections.push(sectionsEditor.removeChild(sectionsEditor.firstElementChild));
+                }
+            } else {
+                sectionsEditor.innerHTML = "";
             }
 
             selectedTypes.forEach(selectedType => {
