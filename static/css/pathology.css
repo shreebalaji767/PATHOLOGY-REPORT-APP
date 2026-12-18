@@ -4266,3 +4266,43 @@ hr, .divider { border-color:#d1d3d5; }
     .ogtt-interpretation-table td { padding: 4px 5px; }
     .ogtt-note { font-size: 9px; }
 }
+
+
+/* Compact OGTT interpretation layout — reduce unnecessary vertical and horizontal space */
+.ogtt-interpretation {
+    margin: 0;
+    font-size: 9.5px;
+    line-height: 1.25;
+}
+.ogtt-interpretation-title {
+    margin: 0 0 3px;
+    letter-spacing: .15px;
+}
+.ogtt-table-wrap {
+    overflow-x: auto;
+}
+.ogtt-interpretation-table {
+    width: 100%;
+    font-size: 9px;
+    line-height: 1.2;
+}
+.ogtt-interpretation-table th,
+.ogtt-interpretation-table td {
+    padding: 3px 4px;
+}
+.ogtt-interpretation-table th:first-child,
+.ogtt-interpretation-table td:first-child {
+    width: 38%;
+}
+.ogtt-note {
+    margin-top: 4px;
+    font-size: 9px;
+    line-height: 1.3;
+}
+@media print {
+    .ogtt-interpretation { font-size: 9px; line-height: 1.2; }
+    .ogtt-interpretation-table { font-size: 8.5px; }
+    .ogtt-interpretation-table th,
+    .ogtt-interpretation-table td { padding: 2px 3px; }
+    .ogtt-note { margin-top: 3px; font-size: 8.5px; line-height: 1.25; }
+}
