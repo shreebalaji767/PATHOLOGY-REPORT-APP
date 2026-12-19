@@ -4744,3 +4744,37 @@ hr, .divider { border-color:#d1d3d5; }
     margin: 0 !important;
     padding: 12px 5px !important;
 }
+
+
+/* Keep template-specific interpretation immediately below its own test section. */
+.section-template-remarks-group {
+    margin: 12px 0 4px;
+}
+.section-template-remarks {
+    width: 100%;
+    min-height: 76px;
+    padding: 8px 10px;
+    border: 1px solid #d1dbe2;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.45;
+    resize: vertical;
+}
+.template-interpretation {
+    margin: 8px 0 12px;
+    padding: 8px 10px;
+    border: 1px solid #aebbc5;
+    border-radius: 4px;
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.45;
+}
+.template-interpretation-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+@media print {
+    .section-template-remarks-group { display: none !important; }
+    .template-interpretation { break-inside: avoid; page-break-inside: avoid; }
+}
