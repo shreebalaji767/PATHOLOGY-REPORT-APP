@@ -1533,11 +1533,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     "report-section";
 
                 if (
-                    reportTestCount === 1 &&
                     section.results.length === 1 &&
                     /^VDRL$/i.test(String(section.results[0].test || "").trim()) &&
                     String(section.remarks || "").trim()
                 ) {
+                    // Keep VDRL result and its own interpretation together even
+                    // when the report contains other investigations as well.
                     sectionElement.classList.add("vdrl-single-test-with-interpretation");
                 }
 
