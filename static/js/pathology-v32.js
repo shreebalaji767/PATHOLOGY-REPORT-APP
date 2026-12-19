@@ -1443,7 +1443,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setText(
             "previewMethod",
-            method
+            ""
         );
 
 
@@ -1454,12 +1454,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         if (methodBox) {
-
-            methodBox.style.display =
-                method
-                    ? ""
-                    : "none";
-
+            methodBox.style.display = "none";
         }
 
 
