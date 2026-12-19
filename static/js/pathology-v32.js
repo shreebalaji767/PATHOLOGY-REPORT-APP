@@ -1514,6 +1514,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 sectionElement.className =
                     "report-section";
 
+                if (
+                    reportTestCount === 1 &&
+                    section.results.length === 1 &&
+                    /^VDRL$/i.test(String(section.results[0].test || "").trim()) &&
+                    String(section.remarks || "").trim()
+                ) {
+                    sectionElement.classList.add("vdrl-single-test-with-interpretation");
+                }
+
 
                 /* =========================================
                    MAIN HEADING
