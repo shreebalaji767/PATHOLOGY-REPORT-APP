@@ -2082,6 +2082,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 ]
             },
 
+            vdrl: {
+                heading: "SEROLOGY",
+                subheading: "VDRL (VENEREAL DISEASE RESEARCH LABORATORY)",
+                results: [
+                    {
+                        test: "VDRL",
+                        value: "",
+                        unit: "",
+                        range: "Non-reactive"
+                    },
+                    {
+                        test: "VDRL Titre (if reactive)",
+                        value: "",
+                        unit: "",
+                        range: "Report titre when reactive"
+                    }
+                ]
+            },
+
             vitaminD: {
                 heading: "BIOCHEMISTRY",
                 subheading: "VITAMIN D TOTAL (D2+D3 FRACTIONATED)",
@@ -2147,6 +2166,17 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Arsenazo";
             if (remarks) remarks.value = "Calcium is useful to help diagnose and monitor many types of medical conditions, including conditions\nthat affect your bones, kidneys, digestive system, thyroid, and parathyroid glands.\nIncreased levels of calcium may cause Osteopor0esis, kidney stones, renal failure, dementia, abnormal heart rhythm.";
+        } else if (type === "vdrl") {
+            const specimen = document.getElementById("specimen");
+            const method = document.getElementById("method");
+            const remarks = document.getElementById("remarks");
+            if (specimen) specimen.value = "Serum";
+            if (method) method.value = "Flocculation";
+            if (remarks) remarks.value = `NOTES:
+FALSE NEGATIVE results may be obtained in the early and latent stages of syphilis.
+FALSE POSITIVE results may be obtained in acute or chronic infections and inflammatory conditions such as viral pneumonia, infectious mononucleosis, leprosy, lupus erythematosus and rheumatoid arthritis.
+
+VDRL is a non-treponemal screening test. Reactive results should be interpreted with clinical findings and confirmed using an appropriate treponemal test, as per current laboratory protocol.`;
         } else if (type === "vitaminD") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
@@ -2170,6 +2200,7 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             type === "fpg" ? "Fasting Plasma Glucose template loaded" :
             type === "ogtt" ? "Oral Glucose Tolerance Test template loaded" :
             type === "calcium" ? "Serum Calcium template loaded" :
+            type === "vdrl" ? "VDRL template loaded" :
             "Template loaded"
         );
     }
