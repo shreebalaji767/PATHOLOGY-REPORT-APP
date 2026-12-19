@@ -3232,7 +3232,7 @@ button, .btn {
 /* =========================================================
    DEVICE-WIDE RESPONSIVE LAYOUT
    Phones, compact phones, tablets, laptops and wide displays.
-   Screen-only rules preserve A4 print output.
+   Screen-only rules preserve US Letter print output.
 ========================================================= */
 @media screen {
   html, body { width:100%; min-width:0; overflow-x:clip; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
