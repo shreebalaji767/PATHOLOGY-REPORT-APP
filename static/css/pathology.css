@@ -4530,3 +4530,37 @@ hr, .divider { border-color:#d1d3d5; }
 .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td:last-child {
     display: none !important;
 }
+
+
+/* VDRL: qualitative result only, centered without table borders. */
+.report-section-editor.vdrl-section .section-results-editor th:nth-child(5),
+.report-section-editor.vdrl-section .section-results-editor td:nth-child(5) {
+    display: none !important;
+}
+.report-table.vdrl-report-table {
+    width: 100% !important;
+    border: 0 !important;
+    border-collapse: collapse !important;
+}
+.report-table.vdrl-report-table thead {
+    display: none !important;
+}
+.report-table.vdrl-report-table,
+.report-table.vdrl-report-table tbody,
+.report-table.vdrl-report-table tr,
+.report-table.vdrl-report-table td {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td:not(.result-value) {
+    display: none !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) .result-value {
+    display: table-cell !important;
+    width: 100% !important;
+    padding: 12px 0 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    font-weight: 700 !important;
+}
