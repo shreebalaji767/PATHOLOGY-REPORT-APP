@@ -4510,3 +4510,12 @@ hr, .divider { border-color:#d1d3d5; }
         margin-block: 0 !important;
     }
 }
+
+
+/* Standardize every element in the printed pathology report to 14px. */
+@media print {
+    .print-area,
+    .print-area * {
+        font-size: 14px !important;
+    }
+}
