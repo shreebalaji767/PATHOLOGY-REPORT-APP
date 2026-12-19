@@ -4798,14 +4798,22 @@ hr, .divider { border-color:#d1d3d5; }
 /* VDRL: keep the qualitative result and its template interpretation together
    on the same printed page when VDRL is the only test in the report. */
 @media print {
-    #previewSections.single-test-report .vdrl-single-test-with-interpretation,
-    #previewSections.single-test-report .vdrl-single-test-with-interpretation .report-table-wrapper,
-    #previewSections.single-test-report .vdrl-single-test-with-interpretation .template-interpretation {
-        break-inside: avoid !important;
+    /* Keep the VDRL heading, qualitative result, and attached notes as one
+       pagination unit even when CBC or other tests are in the same report. */
+    #previewSections .report-section.vdrl-single-test-with-interpretation {
+        display: flow-root !important;
+        break-inside: avoid-page !important;
         page-break-inside: avoid !important;
     }
-    #previewSections.single-test-report .vdrl-single-test-with-interpretation .report-table.vdrl-report-table {
-        break-after: avoid !important;
+    #previewSections .report-section.vdrl-single-test-with-interpretation .report-main-heading,
+    #previewSections .report-section.vdrl-single-test-with-interpretation .report-sub-heading,
+    #previewSections .report-section.vdrl-single-test-with-interpretation .report-table-wrapper,
+    #previewSections .report-section.vdrl-single-test-with-interpretation .template-interpretation {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+    #previewSections .report-section.vdrl-single-test-with-interpretation .report-table {
+        break-after: avoid-page !important;
         page-break-after: avoid !important;
     }
 }
