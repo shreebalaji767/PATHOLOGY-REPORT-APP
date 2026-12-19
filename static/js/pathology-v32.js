@@ -864,6 +864,8 @@ document.addEventListener("DOMContentLoaded", () => {
         section.querySelector(".section-template-remarks")?.addEventListener("input", generateReport);
 
 
+        section.querySelector(".section-template-remarks")?.addEventListener("input", generateReport);
+
         updateSectionNumbers();
 
     }
