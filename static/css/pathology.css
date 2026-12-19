@@ -4689,3 +4689,58 @@ hr, .divider { border-color:#d1d3d5; }
         padding-right: 2px !important;
     }
 }
+
+
+/* Blood group uses the same clean qualitative-result layout as VDRL. */
+.report-section-editor.blood-group-section .section-results-editor th:nth-child(5),
+.report-section-editor.blood-group-section .section-results-editor td:nth-child(5),
+.report-section-editor.blood-group-section .section-results-editor th:nth-child(6),
+.report-section-editor.blood-group-section .section-results-editor td:nth-child(6),
+.report-section-editor.blood-group-section .section-results-editor th:nth-child(7),
+.report-section-editor.blood-group-section .section-results-editor td:nth-child(7) {
+    display: none !important;
+}
+.report-table.blood-group-report-table {
+    width: 100% !important;
+    border: 0 !important;
+    border-collapse: collapse !important;
+}
+.report-table.blood-group-report-table thead {
+    display: none !important;
+}
+.report-table.blood-group-report-table,
+.report-table.blood-group-report-table tbody,
+.report-table.blood-group-report-table tr,
+.report-table.blood-group-report-table td {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+.report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td:not(.test-name-cell):not(.result-value) {
+    display: none !important;
+}
+.report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    width: 100% !important;
+    align-items: center !important;
+}
+.report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td.test-name-cell {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    text-align: left !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    padding: 12px 5px !important;
+}
+.report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td.result-value {
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    text-align: center !important;
+    font-weight: 700 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 5px !important;
+}
