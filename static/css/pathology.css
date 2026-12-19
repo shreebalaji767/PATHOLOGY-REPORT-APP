@@ -4939,17 +4939,16 @@ hr, .divider { border-color:#d1d3d5; }
     }
     #printArea .print-page-table thead { display: table-header-group !important; }
     #printArea .print-page-table tbody { display: table-row-group !important; }
-    #printArea .print-page-table thead tr { break-inside: avoid !important; page-break-inside: avoid !important; }
-    #printArea .print-page-table thead th {
+    #printArea .print-page-table > thead > tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+    #printArea .print-page-table > thead > tr > th {
         display: table-cell !important; width: 100% !important; padding: 0 0 8mm !important;
         border: 0 !important; background: #fff !important; vertical-align: top !important; text-align: left !important;
     }
-    #printArea .print-page-table tbody tr,
-    #printArea .print-page-table tbody td {
+    #printArea .print-page-table > tbody > tr > td {
         border: 0 !important; padding: 0 !important; vertical-align: top !important; text-align: left !important;
     }
-    #printArea .print-page-table tbody tr { break-inside: auto !important; page-break-inside: auto !important; }
-    #printArea .print-page-table tbody td > * { max-width: 100% !important; }
+    #printArea .print-page-table > tbody > tr { break-inside: auto !important; page-break-inside: auto !important; }
+    #printArea .print-page-table > tbody > tr > td > * { max-width: 100% !important; }
     #printArea .patient-details-box {
         display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important;
         box-sizing: border-box !important; margin: 0 !important;
@@ -4990,5 +4989,48 @@ hr, .divider { border-color:#d1d3d5; }
         border: 1px solid #777 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+}
+
+
+/* Print-only safeguards for qualitative tests. Keep the outer repeating
+   patient-header table from resetting nested VDRL / blood-group test rows. */
+@media print {
+    #printArea .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row),
+    #printArea .report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        align-items: center !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        border: 1px solid #777 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+    #printArea .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) > td.test-name-cell,
+    #printArea .report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td.test-name-cell {
+        display: block !important;
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: auto !important;
+        text-align: left !important;
+        margin: 0 !important;
+        padding: 12px 5px !important;
+        box-sizing: border-box !important;
+    }
+    #printArea .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) > td.result-value,
+    #printArea .report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td.result-value {
+        display: block !important;
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        text-align: center !important;
+        margin: 0 !important;
+        padding: 12px 5px !important;
+        box-sizing: border-box !important;
+    }
+    #printArea .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) > td:not(.test-name-cell):not(.result-value),
+    #printArea .report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td:not(.test-name-cell):not(.result-value) {
+        display: none !important;
     }
 }
