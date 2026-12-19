@@ -4499,11 +4499,29 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* Standardize every element in the printed pathology report to 14px. */
+/* Standardize all printed report text to the requested 12px. */
 @media print {
     .print-area,
-    .print-area * {
-        font-size: 14px !important;
+    .print-area *,
+    body > .print-repeating-patient-header,
+    body > .print-repeating-patient-header * {
+        font-size: 12px !important;
+    }
+    /* Keep each investigation section on its own page. */
+    #previewSections > .report-section {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+    }
+    #previewSections > .report-section:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+    /* Preserve the patient header's compact readable layout at 12px. */
+    body > .print-repeating-patient-header .patient-row .label,
+    body > .print-repeating-patient-header .patient-row .value {
+        font-size: 12px !important;
     }
 }
 
