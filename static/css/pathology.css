@@ -2360,7 +2360,7 @@ textarea {
         */
 
         padding-top:
-            42mm !important;
+            34mm !important;
 
         padding-right:
             15mm !important;
@@ -4631,8 +4631,8 @@ hr, .divider { border-color:#d1d3d5; }
 /* Physical letterhead: reserve space on EVERY printed US Letter page, including overflow pages. */
 @page {
     size: letter portrait;
-    /* 42mm letterhead + 34mm repeated patient details + 35mm footer. */
-    margin: 76mm 15mm 35mm 15mm;
+    /* 42mm letterhead; patient details repeat in the page content area. */
+    margin: 42mm 15mm 35mm 15mm;
 }
 @media print {
     .print-area {
@@ -4642,7 +4642,7 @@ hr, .divider { border-color:#d1d3d5; }
         min-height: 0 !important;
         height: auto !important;
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 34mm 0 0 !important;
         overflow: visible !important;
     }
     .print-area .empty-print-header,
@@ -4911,7 +4911,7 @@ hr, .divider { border-color:#d1d3d5; }
 @media print {
     #printArea > .patient-details-box {
         position: fixed !important;
-        top: -34mm !important;
+        top: 0 !important;
         left: 0 !important;
         right: 0 !important;
         z-index: 9999 !important;
