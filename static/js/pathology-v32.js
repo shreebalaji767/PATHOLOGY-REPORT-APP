@@ -1682,7 +1682,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     #
                                 </th>
 
-                                <th>
+                                <th class="report-name">
                                     TEST NAME
                                 </th>
 
