@@ -2486,6 +2486,27 @@ FALSE POSITIVE results may be obtained in acute or chronic infections and inflam
        PRINT
     ====================================================== */
 
+    let repeatingPrintPatientHeader = null;
+
+    function prepareRepeatingPrintPatientHeader() {
+        // Keep the repeated header outside #printArea so report layout cannot
+        // suppress fixed-position repetition on subsequent printed pages.
+        repeatingPrintPatientHeader?.remove();
+        const source = document.querySelector("#printArea > .patient-details-box");
+        if (!source) return;
+        repeatingPrintPatientHeader = source.cloneNode(true);
+        repeatingPrintPatientHeader.classList.add("print-repeating-patient-header");
+        document.body.appendChild(repeatingPrintPatientHeader);
+    }
+
+    function cleanupRepeatingPrintPatientHeader() {
+        repeatingPrintPatientHeader?.remove();
+        repeatingPrintPatientHeader = null;
+    }
+
+    window.addEventListener("beforeprint", prepareRepeatingPrintPatientHeader);
+    window.addEventListener("afterprint", cleanupRepeatingPrintPatientHeader);
+
     function printReport() {
 
         const patientName = getValue("patientName");
@@ -2497,6 +2518,7 @@ FALSE POSITIVE results may be obtained in acute or chronic infections and inflam
         }
 
         generateReport();
+        prepareRepeatingPrintPatientHeader();
         window.print();
         return true;
 
