@@ -2486,42 +2486,66 @@ FALSE POSITIVE results may be obtained in acute or chronic infections and inflam
        PRINT
     ====================================================== */
 
-    let repeatingPrintPatientHeader = null;
+    /* =====================================================
+       PRINT
+    ====================================================== */
+
+    let printLayoutSnapshot = null;
 
     function prepareRepeatingPrintPatientHeader() {
-        // Keep the repeated header outside #printArea so report layout cannot
-        // suppress fixed-position repetition on subsequent printed pages.
-        repeatingPrintPatientHeader?.remove();
-        const source = document.querySelector("#printArea > .patient-details-box");
-        if (!source) return;
-        repeatingPrintPatientHeader = source.cloneNode(true);
-        repeatingPrintPatientHeader.classList.add("print-repeating-patient-header");
-        document.body.appendChild(repeatingPrintPatientHeader);
+        const printArea = document.getElementById("printArea");
+        if (!printArea || printLayoutSnapshot) return;
+        const originalNodes = Array.from(printArea.childNodes);
+        const patientDetails = printArea.querySelector(":scope > .patient-details-box");
+        if (!patientDetails) return;
+
+        const table = document.createElement("table");
+        table.className = "print-page-table";
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        const headerCell = document.createElement("th");
+        headerCell.setAttribute("scope", "col");
+        headerCell.appendChild(patientDetails);
+        headerRow.appendChild(headerCell);
+        thead.appendChild(headerRow);
+
+        const tbody = document.createElement("tbody");
+        originalNodes.forEach(node => {
+            if (node === patientDetails || node.nodeType !== Node.ELEMENT_NODE) return;
+            if (node.classList.contains("empty-print-header") || node.classList.contains("empty-print-footer")) return;
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.appendChild(node);
+            row.appendChild(cell);
+            tbody.appendChild(row);
+        });
+        table.append(thead, tbody);
+        printLayoutSnapshot = { printArea, originalNodes };
+        printArea.replaceChildren(table);
     }
 
     function cleanupRepeatingPrintPatientHeader() {
-        repeatingPrintPatientHeader?.remove();
-        repeatingPrintPatientHeader = null;
+        if (!printLayoutSnapshot) return;
+        const { printArea, originalNodes } = printLayoutSnapshot;
+        printArea.replaceChildren(...originalNodes);
+        printLayoutSnapshot = null;
     }
 
     window.addEventListener("beforeprint", prepareRepeatingPrintPatientHeader);
     window.addEventListener("afterprint", cleanupRepeatingPrintPatientHeader);
 
     function printReport() {
-
         const patientName = getValue("patientName");
-
         if (!patientName) {
             alert("Please enter Patient Name before printing the report.");
             document.getElementById("patientName")?.focus();
             return false;
         }
-
         generateReport();
         prepareRepeatingPrintPatientHeader();
         window.print();
+        cleanupRepeatingPrintPatientHeader();
         return true;
-
     }
 
 
