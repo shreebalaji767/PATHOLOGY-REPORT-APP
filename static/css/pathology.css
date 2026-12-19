@@ -5034,3 +5034,40 @@ hr, .divider { border-color:#d1d3d5; }
         display: none !important;
     }
 }
+
+
+/* Match the on-screen qualitative-test alignment in print.
+   Only normalize the table formatting context; do not alter margins, padding, or borders. */
+@media print {
+    #printArea .report-table.vdrl-report-table,
+    #printArea .report-table.blood-group-report-table {
+        display: block !important;
+        width: 100% !important;
+        table-layout: auto !important;
+    }
+    #printArea .report-table.vdrl-report-table > tbody,
+    #printArea .report-table.blood-group-report-table > tbody {
+        display: block !important;
+        width: 100% !important;
+    }
+    #printArea .report-table.vdrl-report-table > tbody > tr:not(.test-remarks-report-row),
+    #printArea .report-table.blood-group-report-table > tbody > tr:not(.test-remarks-report-row) {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+    #printArea .report-table.vdrl-report-table > tbody > tr:not(.test-remarks-report-row) > td.test-name-cell,
+    #printArea .report-table.blood-group-report-table > tbody > tr:not(.test-remarks-report-row) > td.test-name-cell {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        text-align: left !important;
+    }
+    #printArea .report-table.vdrl-report-table > tbody > tr:not(.test-remarks-report-row) > td.result-value,
+    #printArea .report-table.blood-group-report-table > tbody > tr:not(.test-remarks-report-row) > td.result-value {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+}
