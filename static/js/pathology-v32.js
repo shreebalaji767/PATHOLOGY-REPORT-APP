@@ -1334,14 +1334,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 .find(section => Array.from(section.querySelectorAll(".investigation-input"))
                     .some(input => /^VDRL$/i.test(String(input.value || "").trim())));
             const vdrlRemarksField = vdrlSection?.querySelector(".section-template-remarks");
-            const legacyVdrlNotesPattern = /NOTES:\s*FALSE NEGATIVE results may be obtained[\\s\\S]*?FALSE POSITIVE results may be obtained[\\s\\S]*?rheumatoid arthritis\\.?/i;
+            const legacyVdrlNotesPattern = /NOTES:\s*FALSE NEGATIVE results may be obtained[\s\S]*?FALSE POSITIVE results may be obtained[\s\S]*?rheumatoid arthritis\.?/i;
             const legacyMatch = generalRemarksField.value.match(legacyVdrlNotesPattern);
             if (vdrlRemarksField && legacyMatch) {
                 const existingVdrlRemarks = vdrlRemarksField.value.trim();
                 if (!existingVdrlRemarks) vdrlRemarksField.value = legacyMatch[0].trim();
                 generalRemarksField.value = generalRemarksField.value
                     .replace(legacyVdrlNotesPattern, "")
-                    .replace(/^\\s+|\\s+$/g, "");
+                    .replace(/^\s+|\s+$/g, "");
             }
         }
 
