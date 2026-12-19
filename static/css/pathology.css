@@ -4817,3 +4817,25 @@ hr, .divider { border-color:#d1d3d5; }
         page-break-after: avoid !important;
     }
 }
+
+
+/* Keep the complete OGTT result and its interpretation on one printed page. */
+@media print {
+    #previewSections .report-section.ogtt-with-interpretation {
+        display: flow-root !important;
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+    #previewSections .report-section.ogtt-with-interpretation > *,
+    #previewSections .report-section.ogtt-with-interpretation .ogtt-interpretation,
+    #previewSections .report-section.ogtt-with-interpretation .ogtt-table-wrap {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+    #previewSections .report-section.ogtt-with-interpretation .ogtt-interpretation-table {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+        break-after: avoid-page !important;
+        page-break-after: avoid !important;
+    }
+}
