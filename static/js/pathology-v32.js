@@ -2179,7 +2179,9 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             const remarks = document.getElementById("remarks");
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Flocculation";
-            if (remarks) remarks.value = "";
+            if (remarks) remarks.value = `NOTES:
+FALSE NEGATIVE results may be obtained in the early and latent stages of syphilis.
+FALSE POSITIVE results may be obtained in acute or chronic infections and inflammatory conditions such as viral pneumonia, infectious mononucleosis, leprosy, lupus erythematosus and rheumatoid arthritis.`;
         } else if (type === "vitaminD") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
