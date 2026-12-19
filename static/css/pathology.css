@@ -2346,30 +2346,10 @@ textarea {
             auto !important;
 
 
-        /*
-           RESERVED PHYSICAL LETTERHEAD SPACE
+        /* Page margins are defined by @page below. */
 
-           TOP:
-           42mm
-
-           BOTTOM:
-           35mm
-
-           LEFT/RIGHT:
-           15mm
-        */
-
-        padding-top:
-            34mm !important;
-
-        padding-right:
-            15mm !important;
-
-        padding-bottom:
-            35mm !important;
-
-        padding-left:
-            15mm !important;
+        /* @page owns the print margins; do not add a second top/bottom offset. */
+        padding: 0 !important;
 
         margin:
             0 !important;
@@ -4649,8 +4629,8 @@ hr, .divider { border-color:#d1d3d5; }
 /* Physical letterhead: reserve space on EVERY printed US Letter page, including overflow pages. */
 @page {
     size: letter portrait;
-    /* 42mm clear letterhead + dedicated patient-details band + gap before test content. */
-    margin: 85mm 15mm 35mm 15mm;
+    /* 42mm physical letterhead, patient band, then report content. */
+    margin: 70mm 15mm 25mm 15mm;
 }
 @media print {
     .print-area {
