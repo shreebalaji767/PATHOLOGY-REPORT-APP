@@ -17,7 +17,7 @@ The site is designed for GitHub Pages project hosting under the `/PATHOLOGY-REPO
 - Add, duplicate, reorder and remove sections/tests
 - Test values, units, reference ranges, result flags and remarks
 - Live report generation and preview
-- A4-oriented print layout
+- US Letter portrait print layout
 - Quick templates: CBC, fasting plasma glucose (FPG), calcium, vitamin B12, vitamin D, liver function (LFT), kidney function (KFT), lipid profile, thyroid profile and urine routine/microscopy
 - Interpretation and report remarks
 
