@@ -4519,3 +4519,14 @@ hr, .divider { border-color:#d1d3d5; }
         font-size: 14px !important;
     }
 }
+
+
+/* VDRL uses a qualitative result only: omit reference range and remarks fields. */
+.report-section-editor.vdrl-section .section-results-editor th:nth-child(6),
+.report-section-editor.vdrl-section .section-results-editor td:nth-child(6),
+.report-section-editor.vdrl-section .section-results-editor th:nth-child(7),
+.report-section-editor.vdrl-section .section-results-editor td:nth-child(7),
+.report-table.vdrl-report-table thead th:last-child,
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td:last-child {
+    display: none !important;
+}
