@@ -1696,7 +1696,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     UNIT
                                 </th>
 
-                                <th>
+                                <th class="report-range">
                                     REFERENCE RANGE
                                 </th>
 
