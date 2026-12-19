@@ -2225,9 +2225,16 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             const sectionRemarks = sectionsEditor.querySelector(".report-section-editor .section-template-remarks");
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Flocculation";
-            if (remarks) sectionRemarks.value = `NOTES:
+            const vdrlNotes = `NOTES:
 FALSE NEGATIVE results may be obtained in the early and latent stages of syphilis.
 FALSE POSITIVE results may be obtained in acute or chronic infections and inflammatory conditions such as viral pneumonia, infectious mononucleosis, leprosy, lupus erythematosus and rheumatoid arthritis.`;
+            if (sectionRemarks) sectionRemarks.value = vdrlNotes;
+
+            // Move legacy VDRL template notes out of the global remarks field.
+            const generalRemarks = document.getElementById("remarks");
+            if (generalRemarks && /^\\s*NOTES:\\s*[\\s\\S]*FALSE NEGATIVE results may be obtained[\\s\\S]*FALSE POSITIVE results may be obtained/i.test(generalRemarks.value.trim())) {
+                generalRemarks.value = "";
+            }
         } else if (type === "vitaminD") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
