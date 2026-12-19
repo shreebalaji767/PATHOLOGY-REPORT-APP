@@ -4649,8 +4649,8 @@ hr, .divider { border-color:#d1d3d5; }
 /* Physical letterhead: reserve space on EVERY printed US Letter page, including overflow pages. */
 @page {
     size: letter portrait;
-    /* Reserve the 42mm letterhead and the complete patient-details band before report content. */
-    margin: 72mm 15mm 35mm 15mm;
+    /* 42mm clear letterhead + dedicated patient-details band + gap before test content. */
+    margin: 85mm 15mm 35mm 15mm;
 }
 @media print {
     .print-area {
@@ -4959,8 +4959,8 @@ hr, .divider { border-color:#d1d3d5; }
     }
     body > .print-repeating-patient-header {
         position: fixed !important;
-        /* Fixed offsets are relative to the page content box: move back above its 72mm start. */
-        top: -30mm !important;
+        /* Keep the patient details in the upper header band, never in the footer. */
+        top: 42mm !important;
         left: 15mm !important;
         right: 15mm !important;
         z-index: 999999 !important;
@@ -4995,12 +4995,12 @@ hr, .divider { border-color:#d1d3d5; }
         line-height: 1.15 !important;
     }
     body > .print-repeating-patient-header .patient-row .label {
-        font-size: 8px !important;
+        font-size: 12px !important;
         line-height: 1.15 !important;
         white-space: nowrap !important;
     }
     body > .print-repeating-patient-header .patient-row .value {
-        font-size: 9px !important;
+        font-size: 12px !important;
         line-height: 1.15 !important;
         overflow-wrap: anywhere !important;
     }
