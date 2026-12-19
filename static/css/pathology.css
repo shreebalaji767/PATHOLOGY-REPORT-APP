@@ -2223,19 +2223,7 @@ textarea {
 }
 
 
-/* =========================================================
-   PRINT PAGE
-========================================================= */
-
-@page {
-
-    size: letter portrait;
-
-    margin:
-        0;
-
-}
-
+/* Print page size and margins are defined once in the letterhead print rules below. */
 
 /* =========================================================
    PRINT MEDIA
@@ -4640,7 +4628,7 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* Physical letterhead: reserve space on EVERY printed A4 page, including overflow pages. */
+/* Physical letterhead: reserve space on EVERY printed US Letter page, including overflow pages. */
 @page {
     size: letter portrait;
     margin: 42mm 15mm 35mm 15mm;
@@ -4660,12 +4648,6 @@ hr, .divider { border-color:#d1d3d5; }
     .print-area .empty-print-footer {
         display: none !important;
     }
-}
-
-/* US Letter paper (8.5 x 11 inches), with letterhead space on every page. */
-@page {
-    size: letter portrait;
-    margin: 42mm 15mm 35mm 15mm;
 }
 
 /* Keep serial numbers on one line in report and editor tables. */
@@ -4838,4 +4820,86 @@ hr, .divider { border-color:#d1d3d5; }
         break-after: avoid-page !important;
         page-break-after: avoid !important;
     }
+}
+
+
+/* Final UI polish: consistent spacing, states, and accessible controls. */
+@media screen {
+  .workspace {
+    align-items: start;
+    gap: clamp(12px, 1.6vw, 22px);
+  }
+  .panel-card {
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(25,29,32,.045);
+  }
+  .panel-heading {
+    gap: 12px;
+  }
+  .panel-heading p,
+  .field-hint {
+    line-height: 1.5;
+  }
+  .form-group label {
+    line-height: 1.35;
+  }
+  input, select, textarea, .form-control {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+  input:disabled, select:disabled, textarea:disabled,
+  button:disabled, .btn:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .section-toolbar,
+  .section-result-toolbar,
+  .saved-reports-toolbar {
+    gap: 8px;
+  }
+  .section-results-wrapper {
+    border-radius: 0 0 8px 8px;
+  }
+  .report-section-editor {
+    border-radius: 10px;
+  }
+  .report-section-editor:focus-within {
+    border-color: #aeb4b8;
+  }
+  .split-button-menu[hidden] {
+    display: none !important;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #62696e;
+    outline-offset: 2px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .workspace {
+    gap: 10px;
+  }
+  .panel-heading {
+    padding: 12px 13px;
+  }
+  .section-editor-header {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .section-editor-header > div {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  /* Keep screen-only interaction styling out of the issued report. */
+  button:focus-visible,
+  a:focus-visible {
+    outline: 0 !important;
+  }
 }
