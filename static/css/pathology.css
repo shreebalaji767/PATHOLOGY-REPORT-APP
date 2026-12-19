@@ -5116,8 +5116,14 @@ hr, .divider { border-color:#d1d3d5; }
     text-align: center !important;
 }
 .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-unit,
-.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td:nth-child(5) {
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-unit-cell,
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-flag,
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-flag-cell {
     text-align: center !important;
+}
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) th:not(.report-no):not(.report-result):not(.report-unit):not(.report-flag),
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-range-cell {
+    text-align: left !important;
 }
 @media print {
     .report-table:not(.vdrl-report-table):not(.blood-group-report-table) {
