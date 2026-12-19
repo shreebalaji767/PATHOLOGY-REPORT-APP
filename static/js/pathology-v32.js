@@ -2094,6 +2094,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 ]
             },
 
+            bloodGroup: {
+                heading: "SEROLOGY",
+                subheading: "BLOOD GROUP (ABO & Rh TYPING)",
+                results: [
+                    {
+                        test: "Blood Group (ABO & Rh)",
+                        value: "",
+                        valueOptions: ["A Positive (A+)", "A Negative (A-)", "B Positive (B+)", "B Negative (B-)", "AB Positive (AB+)", "AB Negative (AB-)", "O Positive (O+)", "O Negative (O-)"],
+                        unit: "",
+                        range: ""
+                    }
+                ]
+            },
+
             vdrl: {
                 heading: "SEROLOGY",
                 subheading: "VDRL (VENEREAL DISEASE RESEARCH LABORATORY)",
@@ -2173,6 +2187,11 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Arsenazo";
             if (remarks) remarks.value = "Calcium is useful to help diagnose and monitor many types of medical conditions, including conditions\nthat affect your bones, kidneys, digestive system, thyroid, and parathyroid glands.\nIncreased levels of calcium may cause Osteopor0esis, kidney stones, renal failure, dementia, abnormal heart rhythm.";
+        } else if (type === "bloodGroup") {
+            const specimen = document.getElementById("specimen");
+            const method = document.getElementById("method");
+            if (specimen) specimen.value = "EDTA Whole Blood";
+            if (method) method.value = "Slide Agglutination";
         } else if (type === "vdrl") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
@@ -2205,6 +2224,7 @@ FALSE POSITIVE results may be obtained in acute or chronic infections and inflam
             type === "fpg" ? "Fasting Plasma Glucose template loaded" :
             type === "ogtt" ? "Oral Glucose Tolerance Test template loaded" :
             type === "calcium" ? "Serum Calcium template loaded" :
+            type === "bloodGroup" ? "Blood Group template loaded" :
             type === "vdrl" ? "VDRL template loaded" :
             "Template loaded"
         );
