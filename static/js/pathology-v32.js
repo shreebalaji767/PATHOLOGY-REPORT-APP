@@ -861,6 +861,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             });
 
+        section.querySelector(".section-template-remarks")?.addEventListener("input", generateReport);
+
 
         updateSectionNumbers();
 
@@ -1208,6 +1210,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     ?.value
                     .trim() || "";
 
+            const sectionRemarks = section.querySelector(".section-template-remarks")?.value.trim() || "";
+
 
             const sectionRemarks = section.querySelector(".section-template-remarks")?.value.trim() || "";
 
@@ -1304,6 +1308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 heading,
                 subheading,
+                remarks: sectionRemarks,
                 results
 
             });
