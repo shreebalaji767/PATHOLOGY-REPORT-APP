@@ -19,7 +19,7 @@
        UNIT
        VALUE
        REFERENCE RANGE
-   - A4 portrait print
+   - US Letter portrait print
 ========================================================= */
 
 
