@@ -1347,7 +1347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Move legacy OGTT interpretation from report-wide Remarks into its test template.
         if (generalRemarksField && generalRemarksField.value.trim()) {
-            const legacyOgttPattern = /^\\s*INTERPRETATION\\s*[\\s\\S]*Impaired fasting glucose[\\s\\S]*Impaired glucose tolerance[\\s\\S]*$/i;
+            const legacyOgttPattern = /^\s*INTERPRETATION\s*[\s\S]*Impaired fasting glucose[\s\S]*Impaired glucose tolerance[\s\S]*$/i;
             const legacyOgttMatch = generalRemarksField.value.match(legacyOgttPattern);
             if (legacyOgttMatch) {
                 const ogttSection = Array.from(sectionsEditor.querySelectorAll(".report-section-editor"))
@@ -1361,7 +1361,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                     generalRemarksField.value = generalRemarksField.value
                         .replace(legacyOgttPattern, "")
-                        .replace(/^\\s+|\\s+$/g, "");
+                        .replace(/^\s+|\s+$/g, "");
                 }
             }
         }
@@ -1874,9 +1874,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         /^OGTT$/i.test(String(result.test || "").trim())
                     );
                     if (isOgttSection) {
-                        const noteText = (section.remarks.split(/\\bNOTE:\\s*/i)[1] || "")
+                        const noteText = (section.remarks.split(/\bNOTE:\s*/i)[1] || "")
                             .trim()
-                            .replace(/\\n{2,}/g, "\\n\n");
+                            .replace(/\n{2,}/g, "\n\n");
                         const rows = [
                             ["Normal", "70–100", "70–140"],
                             ["Impaired fasting glucose", "101–125", "70–140"],
@@ -1899,7 +1899,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                         `).join("")}</tbody>
                                     </table>
                                 </div>
-                                <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText.replace(/\\s*\\n\\s*/g, " ").replace(/\\s{2,}/g, " ").trim())}</div>
+                                <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText.replace(/\s*\n\s*/g, " ").replace(/\s{2,}/g, " ").trim())}</div>
                             </div>`;
                     } else {
                         const body = document.createElement("div");
