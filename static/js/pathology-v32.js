@@ -2232,7 +2232,7 @@ FALSE POSITIVE results may be obtained in acute or chronic infections and inflam
 
             // Move legacy VDRL template notes out of the global remarks field.
             const generalRemarks = document.getElementById("remarks");
-            if (generalRemarks && /^\\s*NOTES:\\s*[\\s\\S]*FALSE NEGATIVE results may be obtained[\\s\\S]*FALSE POSITIVE results may be obtained/i.test(generalRemarks.value.trim())) {
+            if (generalRemarks && /^\s*NOTES:\s*[\s\S]*FALSE NEGATIVE results may be obtained[\s\S]*FALSE POSITIVE results may be obtained/i.test(generalRemarks.value.trim())) {
                 generalRemarks.value = "";
             }
         } else if (type === "vitaminD") {
