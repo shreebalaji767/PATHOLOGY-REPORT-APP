@@ -4566,19 +4566,20 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* VDRL report: show test name and qualitative result together on one centered line. */
+/* VDRL report: keep test name left-aligned and result beside it on the same line. */
 .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) {
-    display: block !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
     width: 100% !important;
-    text-align: center !important;
 }
 .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.test-name-cell,
 .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.result-value {
-    display: inline-block !important;
+    display: block !important;
     width: auto !important;
     box-sizing: border-box !important;
     vertical-align: middle !important;
-    text-align: center !important;
+    text-align: left !important;
     padding: 12px 5px !important;
 }
 .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.test-name-cell {
