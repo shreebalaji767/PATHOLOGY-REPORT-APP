@@ -1326,6 +1326,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function generateReport() {
 
+        // Repair older drafts where the standard VDRL notes were saved in
+        // the report-wide Remarks field instead of the VDRL template section.
+        const generalRemarksField = document.getElementById("remarks");
+        if (generalRemarksField && generalRemarksField.value.trim()) {
+            const vdrlSection = Array.from(sectionsEditor.querySelectorAll(".report-section-editor"))
+                .find(section => Array.from(section.querySelectorAll(".investigation-input"))
+                    .some(input => /^VDRL$/i.test(String(input.value || "").trim())));
+            const vdrlRemarksField = vdrlSection?.querySelector(".section-template-remarks");
+            const legacyVdrlNotesPattern = /NOTES:\s*FALSE NEGATIVE results may be obtained[\\s\\S]*?FALSE POSITIVE results may be obtained[\\s\\S]*?rheumatoid arthritis\\.?/i;
+            const legacyMatch = generalRemarksField.value.match(legacyVdrlNotesPattern);
+            if (vdrlRemarksField && legacyMatch) {
+                const existingVdrlRemarks = vdrlRemarksField.value.trim();
+                if (!existingVdrlRemarks) vdrlRemarksField.value = legacyMatch[0].trim();
+                generalRemarksField.value = generalRemarksField.value
+                    .replace(legacyVdrlNotesPattern, "")
+                    .replace(/^\\s+|\\s+$/g, "");
+            }
+        }
 
         /* =================================================
            PATIENT
