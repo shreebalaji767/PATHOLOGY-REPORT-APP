@@ -738,6 +738,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             </div>
 
+            <div class="form-group section-template-remarks-group">
+                <label>Template Interpretation &amp; Remarks <small>Appears directly below this template</small></label>
+                <textarea class="section-template-remarks" rows="4" placeholder="Enter interpretation or remarks for this test template...">${escapeHTML(sectionData.remarks || "")}</textarea>
+            </div>
+
+
         `;
 
 
@@ -1202,6 +1208,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     ?.value
                     .trim() || "";
 
+
+            const sectionRemarks = section.querySelector(".section-template-remarks")?.value.trim() || "";
 
             const resultRows =
                 section.querySelectorAll(
@@ -1792,6 +1800,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
+                if (section.remarks) {
+                    const interpretation = document.createElement("div");
+                    interpretation.className = "template-interpretation";
+                    const body = document.createElement("div");
+                    body.className = "template-interpretation-content";
+                    body.textContent = section.remarks;
+                    interpretation.appendChild(body);
+                    sectionElement.appendChild(interpretation);
+                }
+
 
                 previewSections.appendChild(
                     sectionElement
@@ -2166,11 +2184,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } else if (type === "ogtt") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
-            const remarks = document.getElementById("remarks");
+            const sectionRemarks = sectionsEditor.querySelector(".report-section-editor .section-template-remarks");
             if (specimen) specimen.value = "Fluoride Plasma";
             if (method) method.value = "Hexokinase";
-            if (remarks && !remarks.value.trim()) {
-                remarks.value = `INTERPRETATION
+            if (sectionRemarks && !sectionRemarks.value.trim()) {
+                sectionRemarks.value = `INTERPRETATION
 
 STATUS                              FASTING PLASMA GLUCOSE       2-HOUR POST-75 g GLUCOSE LOAD
                                     (mg/dL)                      (mg/dL)
@@ -2188,10 +2206,10 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
         } else if (type === "calcium") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
-            const remarks = document.getElementById("remarks");
+            const sectionRemarks = sectionsEditor.querySelector(".report-section-editor .section-template-remarks");
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Arsenazo";
-            if (remarks) remarks.value = "Calcium is useful to help diagnose and monitor many types of medical conditions, including conditions\nthat affect your bones, kidneys, digestive system, thyroid, and parathyroid glands.\nIncreased levels of calcium may cause Osteopor0esis, kidney stones, renal failure, dementia, abnormal heart rhythm.";
+            if (remarks) sectionRemarks.value = "Calcium is useful to help diagnose and monitor many types of medical conditions, including conditions\nthat affect your bones, kidneys, digestive system, thyroid, and parathyroid glands.\nIncreased levels of calcium may cause Osteopor0esis, kidney stones, renal failure, dementia, abnormal heart rhythm.";
         } else if (type === "bloodGroup") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
@@ -2200,26 +2218,26 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
         } else if (type === "vdrl") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
-            const remarks = document.getElementById("remarks");
+            const sectionRemarks = sectionsEditor.querySelector(".report-section-editor .section-template-remarks");
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Flocculation";
-            if (remarks) remarks.value = `NOTES:
+            if (remarks) sectionRemarks.value = `NOTES:
 FALSE NEGATIVE results may be obtained in the early and latent stages of syphilis.
 FALSE POSITIVE results may be obtained in acute or chronic infections and inflammatory conditions such as viral pneumonia, infectious mononucleosis, leprosy, lupus erythematosus and rheumatoid arthritis.`;
         } else if (type === "vitaminD") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
-            const remarks = document.getElementById("remarks");
+            const sectionRemarks = sectionsEditor.querySelector(".report-section-editor .section-template-remarks");
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Chemiluminescence";
-            if (remarks) {
-                const currentRemarks = remarks.value.trim();
+            if (sectionRemarks) {
+                const currentRemarks = sectionRemarks.value.trim();
                 const containsLegacyVitaminDText =
                     /IN REMARKS|INTERPRETATION CHART|\\?\\?\\*?LEVEL\\*?|svg\\s*svg/i.test(currentRemarks) ||
                     (currentRemarks.includes("\\\\#") && currentRemarks.toUpperCase().includes("INTERPRETATION")) ||
                     currentRemarks.includes("\\\\**Note");
                 if (!currentRemarks || containsLegacyVitaminDText) {
-                    remarks.value = vitaminDInterpretationRemarks;
+                    sectionRemarks.value = vitaminDInterpretationRemarks;
                 }
             }
         }
