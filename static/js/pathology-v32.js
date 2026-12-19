@@ -1285,6 +1285,10 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
 
+            const isVdrlSection = results.length > 0 &&
+                results.every(item => /^VDRL$/i.test(String(item.test || "").trim()));
+            section.classList.toggle("vdrl-section", isVdrlSection);
+
             data.push({
 
                 heading,
@@ -1569,6 +1573,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     table.className =
                         "report-table";
 
+                    const isVdrlTable = section.results.length > 0 &&
+                        section.results.every(item => /^VDRL$/i.test(String(item.test || "").trim()));
+                    if (isVdrlTable) table.classList.add("vdrl-report-table");
+
 
                     // Show the FLAG column only when at least one result has a flag.
                     const showFlagColumn = section.results.some(
@@ -1708,7 +1716,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 .replace(/\r\n?/g, "\n")
                                 .replace(/\n[\t ]*\n+/g, "\n")
                                 .trim();
-                            if (testRemarks) {
+                            if (testRemarks && !isVdrlTable) {
                                 const remarksRow = document.createElement("tr");
                                 remarksRow.className = "test-remarks-report-row";
                                 const columnCount = showFlagColumn ? 6 : 5;
@@ -2171,11 +2179,7 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             const remarks = document.getElementById("remarks");
             if (specimen) specimen.value = "Serum";
             if (method) method.value = "Flocculation";
-            if (remarks) remarks.value = `NOTES:
-FALSE NEGATIVE results may be obtained in the early and latent stages of syphilis.
-FALSE POSITIVE results may be obtained in acute or chronic infections and inflammatory conditions such as viral pneumonia, infectious mononucleosis, leprosy, lupus erythematosus and rheumatoid arthritis.
-
-VDRL is a non-treponemal screening test. Reactive results should be interpreted with clinical findings and confirmed using an appropriate treponemal test, as per current laboratory protocol.`;
+            if (remarks) remarks.value = "";
         } else if (type === "vitaminD") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
