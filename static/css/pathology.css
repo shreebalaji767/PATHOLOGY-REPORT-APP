@@ -4564,3 +4564,24 @@ hr, .divider { border-color:#d1d3d5; }
     vertical-align: middle !important;
     font-weight: 700 !important;
 }
+
+
+/* VDRL report: show the test name above the qualitative result. */
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) {
+    display: block !important;
+    width: 100% !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.test-name-cell,
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.result-value {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.test-name-cell {
+    padding: 8px 0 2px !important;
+    font-weight: 700 !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) td.result-value {
+    padding: 2px 0 12px !important;
+}
