@@ -4793,3 +4793,19 @@ hr, .divider { border-color:#d1d3d5; }
         page-break-inside: avoid !important;
     }
 }
+
+
+/* VDRL: keep the qualitative result and its template interpretation together
+   on the same printed page when VDRL is the only test in the report. */
+@media print {
+    #previewSections.single-test-report .vdrl-single-test-with-interpretation,
+    #previewSections.single-test-report .vdrl-single-test-with-interpretation .report-table-wrapper,
+    #previewSections.single-test-report .vdrl-single-test-with-interpretation .template-interpretation {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+    #previewSections.single-test-report .vdrl-single-test-with-interpretation .report-table.vdrl-report-table {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+}
