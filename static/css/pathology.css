@@ -4626,11 +4626,10 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* Reserve a fixed letterhead, patient-header and footer band on every printed page. */
+/* US Letter: clear letterhead above each page and footer space below. */
 @page {
     size: letter portrait;
-    /* 42mm letterhead + 26mm patient header + 10mm clear space before results. */
-    margin: 78mm 15mm 25mm 15mm;
+    margin: 42mm 15mm 25mm 15mm;
 }
 @media print {
     .print-area {
@@ -4930,58 +4929,43 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* The print script places a patient-header clone directly under BODY before
-   printing. A body-level fixed element is repeated by Chromium on each page. */
+/* Patient details live in THEAD; Chromium repeats this real table header on each page. */
 @media print {
-    /* The original in-flow header is hidden; only this single repeated copy prints. */
-    #printArea > .patient-details-box {
-        display: none !important;
+    #printArea { min-height: 0 !important; height: auto !important; }
+    #printArea > .print-page-table {
+        display: table !important; width: 100% !important; table-layout: fixed !important;
+        border-collapse: collapse !important; border-spacing: 0 !important;
+        page-break-inside: auto !important; break-inside: auto !important;
     }
-    body > .print-repeating-patient-header {
-        position: fixed !important;
-        /* Anchor patient details directly below the 42mm physical letterhead on every page. */
-        top: 42mm !important;
-        left: 15mm !important;
-        right: 15mm !important;
-        z-index: 999999 !important;
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-        width: auto !important;
-        box-sizing: border-box !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-        border: 1px solid #9da5aa !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        visibility: visible !important;
+    #printArea .print-page-table thead { display: table-header-group !important; }
+    #printArea .print-page-table tbody { display: table-row-group !important; }
+    #printArea .print-page-table thead tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+    #printArea .print-page-table thead th {
+        display: table-cell !important; width: 100% !important; padding: 0 0 8mm !important;
+        border: 0 !important; background: #fff !important; vertical-align: top !important; text-align: left !important;
     }
-    body > .print-repeating-patient-header,
-    body > .print-repeating-patient-header * { visibility: visible !important; }
-    body > .print-repeating-patient-header .patient-column {
-        min-width: 0 !important;
-        padding: 3px 7px !important;
+    #printArea .print-page-table tbody tr,
+    #printArea .print-page-table tbody td {
+        border: 0 !important; padding: 0 !important; vertical-align: top !important; text-align: left !important;
     }
-    body > .print-repeating-patient-header .patient-column + .patient-column {
-        border-left: 1px solid #cdd7df !important;
-        border-top: 0 !important;
+    #printArea .print-page-table tbody tr { break-inside: auto !important; page-break-inside: auto !important; }
+    #printArea .print-page-table tbody td > * { max-width: 100% !important; }
+    #printArea .patient-details-box {
+        display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important;
+        box-sizing: border-box !important; margin: 0 !important;
+        break-inside: avoid !important; page-break-inside: avoid !important; visibility: visible !important;
     }
-    body > .print-repeating-patient-header .patient-row {
-        grid-template-columns: 105px minmax(0, 1fr) !important;
-        gap: 5px !important;
-        min-height: 15px !important;
-        line-height: 1.15 !important;
+    #printArea .patient-details-box, #printArea .patient-details-box * { visibility: visible !important; }
+    #printArea .patient-details-box .patient-column { min-width: 0 !important; padding: 3px 7px !important; }
+    #printArea .patient-details-box .patient-column + .patient-column { border-left: 1px solid #cdd7df !important; border-top: 0 !important; }
+    #printArea .patient-details-box .patient-row {
+        display: grid !important; grid-template-columns: 105px minmax(0,1fr) !important;
+        gap: 5px !important; min-height: 15px !important; line-height: 1.15 !important;
     }
-    body > .print-repeating-patient-header .patient-row .label {
-        font-size: 12px !important;
-        line-height: 1.15 !important;
-        white-space: nowrap !important;
+    #printArea .patient-details-box .patient-row .label {
+        white-space: nowrap !important; font-size: 12px !important; line-height: 1.15 !important;
     }
-    body > .print-repeating-patient-header .patient-row .value {
-        font-size: 12px !important;
-        line-height: 1.15 !important;
-        overflow-wrap: anywhere !important;
+    #printArea .patient-details-box .patient-row .value {
+        font-size: 12px !important; line-height: 1.15 !important; overflow-wrap: anywhere !important;
     }
 }
