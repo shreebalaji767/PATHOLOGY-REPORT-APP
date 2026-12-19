@@ -5137,3 +5137,76 @@ hr, .divider { border-color:#d1d3d5; }
         overflow-wrap: anywhere !important;
     }
 }
+
+
+/* Final report-table geometry: consistent column positions, alignment and
+   table spacing in both live preview and print. Page margins are untouched. */
+#previewSections .report-table-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    table-layout: fixed !important;
+    border-spacing: 0 !important;
+}
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-number { width: 4% !important; }
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-name { width: 34% !important; }
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-flag { width: 8% !important; }
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-value { width: 15% !important; }
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-unit { width: 13% !important; }
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-range { width: 34% !important; }
+
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-no,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-number-cell {
+    text-align: center !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    white-space: nowrap !important;
+}
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th:nth-child(2),
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.test-name-cell {
+    text-align: left !important;
+}
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-flag,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-flag-cell,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-result,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.result-value,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-unit,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-unit-cell {
+    text-align: center !important;
+}
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-range,
+#previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-range-cell {
+    text-align: left !important;
+}
+@media print {
+    #printArea #previewSections .report-table-wrapper,
+    #printArea #previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #printArea #previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th,
+    #printArea #previewSections .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td {
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+    }
+}
