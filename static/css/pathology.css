@@ -4662,3 +4662,9 @@ hr, .divider { border-color:#d1d3d5; }
         display: none !important;
     }
 }
+
+/* US Letter paper (8.5 x 11 inches), with letterhead space on every page. */
+@page {
+    size: letter portrait;
+    margin: 42mm 15mm 35mm 15mm;
+}
