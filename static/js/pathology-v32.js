@@ -1659,7 +1659,20 @@ document.addEventListener("DOMContentLoaded", () => {
                         item => String(item.flag || "").trim() !== ""
                     );
 
+                    const reportColumnWidths = showFlagColumn
+                        ? ["5%", "31%", "9%", "16%", "13%", "26%"]
+                        : ["5%", "36%", "16%", "15%", "28%"];
+                    const reportColumnClasses = showFlagColumn
+                        ? ["report-col-number", "report-col-name", "report-col-flag", "report-col-value", "report-col-unit", "report-col-range"]
+                        : ["report-col-number", "report-col-name", "report-col-value", "report-col-unit", "report-col-range"];
+
                     table.innerHTML = `
+
+                        <colgroup>
+                            ${reportColumnClasses.map((className, index) =>
+                                '<col class="' + className + '" style="width:' + reportColumnWidths[index] + '">'
+                            ).join("")}
+                        </colgroup>
 
                         <thead>
 
