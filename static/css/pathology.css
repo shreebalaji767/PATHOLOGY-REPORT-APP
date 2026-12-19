@@ -4969,3 +4969,26 @@ hr, .divider { border-color:#d1d3d5; }
         font-size: 12px !important; line-height: 1.15 !important; overflow-wrap: anywhere !important;
     }
 }
+
+
+/* Give qualitative tests (VDRL and blood group) a clear outline around
+   the complete test-name/result line while keeping the result centered. */
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row),
+.report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) {
+    border: 1px solid #aebbc5 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) > td,
+.report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) > td {
+    border: 0 !important;
+    background: #fff !important;
+}
+@media print {
+    .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row),
+    .report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) {
+        border: 1px solid #777 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
