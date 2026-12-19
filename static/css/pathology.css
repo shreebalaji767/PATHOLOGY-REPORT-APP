@@ -4763,6 +4763,32 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
+/* Print each investigation section as its own page.
+   Keep the section heading, results, and its attached interpretation together.
+   The last section does not create an unnecessary trailing blank page. */
+@media print {
+    #previewSections > .report-section {
+        display: flow-root !important;
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: page !important;
+        page-break-after: always !important;
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+    #previewSections > .report-section:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+    #previewSections > .report-section > *,
+    #previewSections > .report-section .report-table-wrapper,
+    #previewSections > .report-section .report-table,
+    #previewSections > .report-section .template-interpretation {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+}
+
 /* A single-test report must keep its result and attached interpretation together. */
 @media print {
     #previewSections.single-test-report .report-section {
