@@ -5156,3 +5156,114 @@ hr, .divider { border-color:#d1d3d5; }
         padding: 5px 4px !important;
     }
 }
+
+
+/* VDRL and Blood Group: show the complete standard report headings and
+   five-column row in preview and print. Empty UNIT / REFERENCE RANGE cells
+   remain visible so every report uses the same column structure. */
+#previewSections .report-table.vdrl-report-table,
+#previewSections .report-table.blood-group-report-table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+#previewSections .report-table.vdrl-report-table colgroup col,
+#previewSections .report-table.blood-group-report-table colgroup col {
+    width: auto;
+}
+#previewSections .report-table.vdrl-report-table thead,
+#previewSections .report-table.blood-group-report-table thead {
+    display: table-header-group !important;
+    visibility: visible !important;
+}
+#previewSections .report-table.vdrl-report-table tbody,
+#previewSections .report-table.blood-group-report-table tbody {
+    display: table-row-group !important;
+}
+#previewSections .report-table.vdrl-report-table thead tr,
+#previewSections .report-table.blood-group-report-table thead tr,
+#previewSections .report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row),
+#previewSections .report-table.blood-group-report-table tbody tr:not(.test-remarks-report-row) {
+    display: table-row !important;
+    width: 100% !important;
+}
+#previewSections .report-table.vdrl-report-table th,
+#previewSections .report-table.vdrl-report-table td,
+#previewSections .report-table.blood-group-report-table th,
+#previewSections .report-table.blood-group-report-table td {
+    display: table-cell !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+}
+#previewSections .report-table.vdrl-report-table th.report-no,
+#previewSections .report-table.blood-group-report-table th.report-no,
+#previewSections .report-table.vdrl-report-table td.report-number-cell,
+#previewSections .report-table.blood-group-report-table td.report-number-cell {
+    width: 5% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+#previewSections .report-table.vdrl-report-table th.report-name,
+#previewSections .report-table.blood-group-report-table th.report-name,
+#previewSections .report-table.vdrl-report-table td.test-name-cell,
+#previewSections .report-table.blood-group-report-table td.test-name-cell {
+    width: 36% !important;
+    text-align: left !important;
+}
+#previewSections .report-table.vdrl-report-table th.report-result,
+#previewSections .report-table.blood-group-report-table th.report-result,
+#previewSections .report-table.vdrl-report-table td.result-value,
+#previewSections .report-table.blood-group-report-table td.result-value {
+    width: 16% !important;
+    text-align: center !important;
+    font-weight: 700 !important;
+}
+#previewSections .report-table.vdrl-report-table th.report-unit,
+#previewSections .report-table.blood-group-report-table th.report-unit,
+#previewSections .report-table.vdrl-report-table td.report-unit-cell,
+#previewSections .report-table.blood-group-report-table td.report-unit-cell {
+    width: 15% !important;
+    text-align: center !important;
+}
+#previewSections .report-table.vdrl-report-table th.report-range,
+#previewSections .report-table.blood-group-report-table th.report-range,
+#previewSections .report-table.vdrl-report-table td.report-range-cell,
+#previewSections .report-table.blood-group-report-table td.report-range-cell {
+    width: 28% !important;
+    text-align: left !important;
+}
+@media print {
+    #printArea #previewSections .report-table.vdrl-report-table,
+    #printArea #previewSections .report-table.blood-group-report-table {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+    #printArea #previewSections .report-table.vdrl-report-table thead,
+    #printArea #previewSections .report-table.blood-group-report-table thead {
+        display: table-header-group !important;
+        visibility: visible !important;
+    }
+    #printArea #previewSections .report-table.vdrl-report-table tbody,
+    #printArea #previewSections .report-table.blood-group-report-table tbody {
+        display: table-row-group !important;
+    }
+    #printArea #previewSections .report-table.vdrl-report-table tr:not(.test-remarks-report-row),
+    #printArea #previewSections .report-table.blood-group-report-table tr:not(.test-remarks-report-row) {
+        display: table-row !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+    #printArea #previewSections .report-table.vdrl-report-table th,
+    #printArea #previewSections .report-table.vdrl-report-table td,
+    #printArea #previewSections .report-table.blood-group-report-table th,
+    #printArea #previewSections .report-table.blood-group-report-table td {
+        display: table-cell !important;
+        box-sizing: border-box !important;
+        vertical-align: middle !important;
+    }
+}
