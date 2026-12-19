@@ -1212,9 +1212,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const sectionRemarks = section.querySelector(".section-template-remarks")?.value.trim() || "";
 
-
-            const sectionRemarks = section.querySelector(".section-template-remarks")?.value.trim() || "";
-
             const resultRows =
                 section.querySelectorAll(
                     ".section-results-body tr"
