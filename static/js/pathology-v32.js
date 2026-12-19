@@ -1287,7 +1287,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const isVdrlSection = results.length > 0 &&
                 results.every(item => /^VDRL$/i.test(String(item.test || "").trim()));
+            const isBloodGroupSection = results.length > 0 &&
+                results.every(item => /^Blood Group \(ABO & Rh\)$/i.test(String(item.test || "").trim()));
             section.classList.toggle("vdrl-section", isVdrlSection);
+            section.classList.toggle("blood-group-section", isBloodGroupSection);
 
             data.push({
 
@@ -1575,7 +1578,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     const isVdrlTable = section.results.length > 0 &&
                         section.results.every(item => /^VDRL$/i.test(String(item.test || "").trim()));
+                    const isBloodGroupTable = section.results.length > 0 &&
+                        section.results.every(item => /^Blood Group \(ABO & Rh\)$/i.test(String(item.test || "").trim()));
                     if (isVdrlTable) table.classList.add("vdrl-report-table");
+                    if (isBloodGroupTable) table.classList.add("blood-group-report-table");
 
 
                     // Show the FLAG column only when at least one result has a flag.
@@ -2101,7 +2107,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     {
                         test: "Blood Group (ABO & Rh)",
                         value: "",
-                        valueOptions: ["A Positive (A+)", "A Negative (A-)", "B Positive (B+)", "B Negative (B-)", "AB Positive (AB+)", "AB Negative (AB-)", "O Positive (O+)", "O Negative (O-)"],
+                        valueOptions: ["A RH POSITIVE", "A RH NEGATIVE", "B RH POSITIVE", "B RH NEGATIVE", "AB RH POSITIVE", "AB RH NEGATIVE", "O RH POSITIVE", "O RH NEGATIVE"],
                         unit: "",
                         range: ""
                     }
@@ -2152,6 +2158,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         sectionsEditor.innerHTML = "";
         addSection(template);
+        if (type === "bloodGroup") {
+            const bloodGroupSection = sectionsEditor.querySelector(".report-section-editor");
+            if (bloodGroupSection) bloodGroupSection.classList.add("blood-group-section");
+        }
 
         if (type === "fpg") {
             const specimen = document.getElementById("specimen");
