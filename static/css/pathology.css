@@ -4778,3 +4778,18 @@ hr, .divider { border-color:#d1d3d5; }
     .section-template-remarks-group { display: none !important; }
     .template-interpretation { break-inside: avoid; page-break-inside: avoid; }
 }
+
+
+/* A single-test report must keep its result and attached interpretation together. */
+@media print {
+    #previewSections.single-test-report .report-section {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+    #previewSections.single-test-report .template-interpretation,
+    #previewSections.single-test-report .test-remarks-report-row,
+    #previewSections.single-test-report .b12-interpretation-row {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
