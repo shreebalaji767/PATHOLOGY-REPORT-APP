@@ -4906,18 +4906,18 @@ hr, .divider { border-color:#d1d3d5; }
 }
 
 
-/* Repeat the complete patient identity block on EVERY printed page.
-   The top 42mm remains clear for the physical laboratory letterhead. */
+/* The print script places a patient-header clone directly under BODY before
+   printing. A body-level fixed element is repeated by Chromium on each page. */
 @media print {
-    #printArea > .patient-details-box {
+    body > .print-repeating-patient-header {
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        z-index: 9999 !important;
+        z-index: 999999 !important;
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-        width: 100% !important;
+        width: auto !important;
         box-sizing: border-box !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -4925,29 +4925,32 @@ hr, .divider { border-color:#d1d3d5; }
         border: 1px solid #9da5aa !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        visibility: visible !important;
     }
-    #printArea > .patient-details-box .patient-column {
+    body > .print-repeating-patient-header,
+    body > .print-repeating-patient-header * { visibility: visible !important; }
+    body > .print-repeating-patient-header .patient-column {
         min-width: 0 !important;
         padding: 3px 7px !important;
     }
-    #printArea > .patient-details-box .patient-column + .patient-column {
+    body > .print-repeating-patient-header .patient-column + .patient-column {
         border-left: 1px solid #cdd7df !important;
         border-top: 0 !important;
     }
-    #printArea > .patient-details-box .patient-row {
+    body > .print-repeating-patient-header .patient-row {
         grid-template-columns: 105px minmax(0, 1fr) !important;
         gap: 5px !important;
         min-height: 15px !important;
         line-height: 1.15 !important;
     }
-    #printArea > .patient-details-box .patient-row .label {
+    body > .print-repeating-patient-header .patient-row .label {
         font-size: 8px !important;
         line-height: 1.15 !important;
         white-space: nowrap !important;
     }
-    #printArea > .patient-details-box .patient-row .value {
+    body > .print-repeating-patient-header .patient-row .value {
         font-size: 9px !important;
         line-height: 1.15 !important;
         overflow-wrap: anywhere !important;
