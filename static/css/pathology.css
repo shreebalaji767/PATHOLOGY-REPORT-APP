@@ -5071,3 +5071,17 @@ hr, .divider { border-color:#d1d3d5; }
         text-align: center !important;
     }
 }
+
+
+/* Prevent a trailing blank sheet: start each additional test on a new page
+   instead of forcing a page break after the final test. */
+@media print {
+    #previewSections > .report-section {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+    #previewSections > .report-section + .report-section {
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+}
