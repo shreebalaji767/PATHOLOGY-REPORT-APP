@@ -4631,8 +4631,8 @@ hr, .divider { border-color:#d1d3d5; }
 /* Physical letterhead: reserve space on EVERY printed US Letter page, including overflow pages. */
 @page {
     size: letter portrait;
-    /* 42mm physical letterhead plus a separate patient-details band on every page. */
-    margin: 65mm 15mm 35mm 15mm;
+    /* Reserve the 42mm letterhead and the complete patient-details band before report content. */
+    margin: 72mm 15mm 35mm 15mm;
 }
 @media print {
     .print-area {
@@ -4909,9 +4909,14 @@ hr, .divider { border-color:#d1d3d5; }
 /* The print script places a patient-header clone directly under BODY before
    printing. A body-level fixed element is repeated by Chromium on each page. */
 @media print {
+    /* The original in-flow header is hidden; only this single repeated copy prints. */
+    #printArea > .patient-details-box {
+        display: none !important;
+    }
     body > .print-repeating-patient-header {
         position: fixed !important;
-        top: 42mm !important;
+        /* Fixed offsets are relative to the page content box: move back above its 72mm start. */
+        top: -30mm !important;
         left: 15mm !important;
         right: 15mm !important;
         z-index: 999999 !important;
