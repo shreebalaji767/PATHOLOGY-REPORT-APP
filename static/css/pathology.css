@@ -5085,3 +5085,49 @@ hr, .divider { border-color:#d1d3d5; }
         page-break-before: always !important;
     }
 }
+
+
+/* Stable report columns: keep headings directly above their matching values.
+   The explicit colgroup is shared by screen preview and print output. */
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) {
+    width: 100% !important;
+    table-layout: fixed !important;
+}
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-number { width: 5%; }
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-name { width: 36%; }
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-flag { width: 9%; }
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-value { width: 16%; }
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-unit { width: 15%; }
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) col.report-col-range { width: 28%; }
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) th,
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td {
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-no,
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.report-number-cell {
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-result,
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td.result-value {
+    text-align: center !important;
+}
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) th.report-unit,
+.report-table:not(.vdrl-report-table):not(.blood-group-report-table) td:nth-child(5) {
+    text-align: center !important;
+}
+@media print {
+    .report-table:not(.vdrl-report-table):not(.blood-group-report-table) {
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+    .report-table:not(.vdrl-report-table):not(.blood-group-report-table) th,
+    .report-table:not(.vdrl-report-table):not(.blood-group-report-table) td {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        overflow-wrap: anywhere !important;
+    }
+}
