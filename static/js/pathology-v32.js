@@ -873,6 +873,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const row =
             document.createElement("tr");
 
+        const valueControl = Array.isArray(data.valueOptions)
+            ? `<select class="value-input">
+                <option value="">Select result</option>
+                ${data.valueOptions.map(option => `<option value="${escapeHTML(option)}" ${data.value === option ? "selected" : ""}>${escapeHTML(option)}</option>`).join("")}
+              </select>`
+            : `<input
+                    type="text"
+                    class="value-input"
+                    placeholder="Value"
+                    value="${escapeHTML(data.value || "")}"
+                    autocomplete="off"
+                >`;
 
         row.innerHTML = `
 
@@ -936,15 +948,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             <td>
-
-                <input
-                    type="text"
-                    class="value-input"
-                    placeholder="Value"
-                    value="${escapeHTML(data.value || "")}"
-                    autocomplete="off"
-                >
-
+                ${valueControl}
             </td>
 
 
@@ -2089,14 +2093,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     {
                         test: "VDRL",
                         value: "",
+                        valueOptions: ["Non-reactive", "Reactive"],
                         unit: "",
-                        range: "Non-reactive"
-                    },
-                    {
-                        test: "VDRL Titre (if reactive)",
-                        value: "",
-                        unit: "",
-                        range: "Report titre when reactive"
+                        range: ""
                     }
                 ]
             },
