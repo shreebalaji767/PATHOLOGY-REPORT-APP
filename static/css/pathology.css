@@ -4618,3 +4618,24 @@ hr, .divider { border-color:#d1d3d5; }
     font-weight: 700 !important;
     margin-left: 10px !important;
 }
+
+/* VDRL only: left-aligned test name, centered qualitative result. */
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    width: 100% !important;
+    align-items: center !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) > td.test-name-cell {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    text-align: left !important;
+    margin: 0 !important;
+}
+.report-table.vdrl-report-table tbody tr:not(.test-remarks-report-row) > td.result-value {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
