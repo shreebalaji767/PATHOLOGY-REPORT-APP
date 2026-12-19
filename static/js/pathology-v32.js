@@ -1782,17 +1782,17 @@ document.addEventListener("DOMContentLoaded", () => {
                                     ${escapeHTML(item.test)}
                                 </td>
 
-                                ${showFlagColumn ? `<td class="${flagClass}">${escapeHTML(item.flag)}</td>` : ""}
+                                ${showFlagColumn ? `<td class="${flagClass} report-flag-cell">${escapeHTML(item.flag)}</td>` : ""}
 
                                 <td class="result-value">
                                     ${escapeHTML(item.value)}
                                 </td>
 
-                                <td>
+                                <td class="report-unit-cell">
                                     ${escapeHTML(item.unit)}
                                 </td>
 
-                                <td>
+                                <td class="report-range-cell">
                                     ${escapeHTML(item.range)}
                                 </td>
 
