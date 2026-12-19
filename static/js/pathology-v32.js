@@ -2201,7 +2201,7 @@ These reference categories are for non-pregnant adults. Pregnancy requires pregn
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
             if (specimen) specimen.value = "EDTA Whole Blood";
-            if (method) method.value = "Slide Agglutination";
+            if (method) method.value = "";
         } else if (type === "vdrl") {
             const specimen = document.getElementById("specimen");
             const method = document.getElementById("method");
