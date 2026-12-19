@@ -1477,6 +1477,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const sections =
             getSectionsData();
 
+        // When a report contains exactly one test, keep its complete section
+        // (test result plus its template interpretation/remarks) on one page.
+        const reportTestCount = sections.reduce(
+            (total, section) => total + (Array.isArray(section.results) ? section.results.length : 0),
+            0
+        );
+        previewSections.classList.toggle("single-test-report", reportTestCount === 1);
 
         previewSections.innerHTML =
             "";
