@@ -1345,6 +1345,27 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // Move legacy OGTT interpretation from report-wide Remarks into its test template.
+        if (generalRemarksField && generalRemarksField.value.trim()) {
+            const legacyOgttPattern = /^\\s*INTERPRETATION\\s*[\\s\\S]*Impaired fasting glucose[\\s\\S]*Impaired glucose tolerance[\\s\\S]*$/i;
+            const legacyOgttMatch = generalRemarksField.value.match(legacyOgttPattern);
+            if (legacyOgttMatch) {
+                const ogttSection = Array.from(sectionsEditor.querySelectorAll(".report-section-editor"))
+                    .find(section => Array.from(section.querySelectorAll(".investigation-input"))
+                        .some(input => /^OGTT$/i.test(String(input.value || "").trim())));
+                const ogttRemarksField = ogttSection?.querySelector(".section-template-remarks");
+                if (ogttRemarksField) {
+                    const current = ogttRemarksField.value.trim();
+                    if (!current || !/Impaired fasting glucose/i.test(current)) {
+                        ogttRemarksField.value = legacyOgttMatch[0].trim();
+                    }
+                    generalRemarksField.value = generalRemarksField.value
+                        .replace(legacyOgttPattern, "")
+                        .replace(/^\\s+|\\s+$/g, "");
+                }
+            }
+        }
+
         /* =================================================
            PATIENT
         ================================================== */
@@ -1540,6 +1561,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     // Keep VDRL result and its own interpretation together even
                     // when the report contains other investigations as well.
                     sectionElement.classList.add("vdrl-single-test-with-interpretation");
+                }
+                if (
+                    section.results.some(result => /^OGTT$/i.test(String(result.test || "").trim())) &&
+                    String(section.remarks || "").trim()
+                ) {
+                    // Keep OGTT results and the complete interpretation table together.
+                    sectionElement.classList.add("ogtt-with-interpretation");
                 }
 
 
@@ -1842,10 +1870,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (section.remarks) {
                     const interpretation = document.createElement("div");
                     interpretation.className = "template-interpretation";
-                    const body = document.createElement("div");
-                    body.className = "template-interpretation-content";
-                    body.textContent = section.remarks;
-                    interpretation.appendChild(body);
+                    const isOgttSection = section.results.some(result =>
+                        /^OGTT$/i.test(String(result.test || "").trim())
+                    );
+                    if (isOgttSection) {
+                        const noteText = (section.remarks.split(/\\bNOTE:\\s*/i)[1] || "")
+                            .trim()
+                            .replace(/\\n{2,}/g, "\\n\n");
+                        const rows = [
+                            ["Normal", "70–100", "70–140"],
+                            ["Impaired fasting glucose", "101–125", "70–140"],
+                            ["Impaired glucose tolerance", "70–100", "141–199"],
+                            ["Pre-diabetes", "101–125", "141–199"],
+                            ["Diabetes mellitus", "≥126", "≥200"]
+                        ];
+                        interpretation.innerHTML = `
+                            <div class="ogtt-interpretation">
+                                <div class="ogtt-interpretation-title">INTERPRETATION</div>
+                                <div class="ogtt-table-wrap">
+                                    <table class="ogtt-interpretation-table">
+                                        <thead><tr>
+                                            <th scope="col">STATUS</th>
+                                            <th scope="col">FASTING PLASMA GLUCOSE<br>(mg/dL)</th>
+                                            <th scope="col">2-HOUR POST-75 g GLUCOSE LOAD<br>(mg/dL)</th>
+                                        </tr></thead>
+                                        <tbody>${rows.map(row => `
+                                            <tr><td>${escapeHTML(row[0])}</td><td>${escapeHTML(row[1])}</td><td>${escapeHTML(row[2])}</td></tr>
+                                        `).join("")}</tbody>
+                                    </table>
+                                </div>
+                                <div class="ogtt-note"><strong>NOTE:</strong> ${escapeHTML(noteText.replace(/\\s*\\n\\s*/g, " ").replace(/\\s{2,}/g, " ").trim())}</div>
+                            </div>`;
+                    } else {
+                        const body = document.createElement("div");
+                        body.className = "template-interpretation-content";
+                        body.textContent = section.remarks;
+                        interpretation.appendChild(body);
+                    }
                     sectionElement.appendChild(interpretation);
                 }
 
