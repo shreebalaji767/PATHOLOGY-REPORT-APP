@@ -2107,7 +2107,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     {
                         test: "Blood Group (ABO & Rh)",
                         value: "",
-                        valueOptions: ["A RH POSITIVE", "A RH NEGATIVE", "B RH POSITIVE", "B RH NEGATIVE", "AB RH POSITIVE", "AB RH NEGATIVE", "O RH POSITIVE", "O RH NEGATIVE"],
+                        valueOptions: ["A RH Positive", "A RH Negative", "B RH Positive", "B RH Negative", "AB RH Positive", "AB RH Negative", "O RH Positive", "O RH Negative"],
                         unit: "",
                         range: ""
                     }
