@@ -4639,3 +4639,26 @@ hr, .divider { border-color:#d1d3d5; }
     margin: 0 !important;
     width: 100% !important;
 }
+
+
+/* Physical letterhead: reserve space on EVERY printed A4 page, including overflow pages. */
+@page {
+    size: A4 portrait;
+    margin: 42mm 15mm 35mm 15mm;
+}
+@media print {
+    .print-area {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+    .print-area .empty-print-header,
+    .print-area .empty-print-footer {
+        display: none !important;
+    }
+}
