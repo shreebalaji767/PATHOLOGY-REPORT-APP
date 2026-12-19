@@ -4911,7 +4911,7 @@ hr, .divider { border-color:#d1d3d5; }
 @media print {
     #printArea > .patient-details-box {
         position: fixed !important;
-        top: 42mm !important;
+        top: -34mm !important;
         left: 0 !important;
         right: 0 !important;
         z-index: 9999 !important;
