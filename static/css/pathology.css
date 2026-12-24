@@ -5268,3 +5268,96 @@ hr, .divider { border-color:#d1d3d5; }
     }
 }
 
+
+
+/* =========================================================
+   SINGLE-PAGE-FRIENDLY REPORT PRINT LAYOUT
+   Keep all investigations in one continuous report. Do not
+   force each investigation section onto a separate sheet.
+========================================================= */
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+@media print {
+    html, body {
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #printArea,
+    .print-area {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+    }
+    /* No artificial page break between CBC, biochemistry, or other tests. */
+    #previewSections > .report-section,
+    #previewSections > .report-section + .report-section {
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        margin-bottom: 7px !important;
+    }
+    #previewSections > .report-section:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+    .report-main-heading {
+        font-size: 12px !important;
+        margin: 5px 0 2px !important;
+    }
+    .report-sub-heading {
+        font-size: 9px !important;
+        margin: 0 0 4px !important;
+    }
+    .report-table th,
+    .report-table td {
+        padding: 3px 4px !important;
+        line-height: 1.15 !important;
+        font-size: 8px !important;
+    }
+    .patient-details-box {
+        margin-bottom: 6px !important;
+    }
+    .patient-column {
+        padding: 3px 6px !important;
+    }
+    .patient-row {
+        min-height: 14px !important;
+        line-height: 1.1 !important;
+    }
+    .patient-row .label,
+    .patient-row .value {
+        font-size: 8px !important;
+        line-height: 1.1 !important;
+    }
+    .specimen-box {
+        padding: 4px 7px !important;
+        margin-bottom: 6px !important;
+        gap: 8px 12px !important;
+        font-size: 8px !important;
+    }
+    .method-box,
+    .remarks-box {
+        margin-top: 5px !important;
+        padding: 4px 7px !important;
+        font-size: 8px !important;
+    }
+    .template-interpretation,
+    .ogtt-interpretation,
+    .b12-interpretation-row {
+        font-size: 7px !important;
+        line-height: 1.15 !important;
+    }
+}
