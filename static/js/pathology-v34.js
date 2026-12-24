@@ -2615,8 +2615,9 @@ FALSE POSITIVE results may be obtained in acute or chronic infections and inflam
         }
         generateReport();
         prepareRepeatingPrintPatientHeader();
+        // Keep the temporary print structure in place until the browser closes
+        // the print dialog. The afterprint event restores the original report.
         window.print();
-        cleanupRepeatingPrintPatientHeader();
         return true;
     }
 
@@ -3073,7 +3074,8 @@ This is a clinical interpretation chart for vitamin D (25OH–VitD) levels, deta
 });
 
 
-/* Automatically fit the complete report onto one A4 sheet. */
+/* Fit the complete print DOM after the repeating patient header is prepared.
+   The beforeprint listeners run in registration order: prepare first, fit second. */
 let reportPrintZoomBefore = null;
 
 function fitReportOnSinglePrintedPage() {
@@ -3081,32 +3083,32 @@ function fitReportOnSinglePrintedPage() {
     if (!printArea) return;
 
     if (reportPrintZoomBefore === null) {
-        reportPrintZoomBefore = printArea.style.getPropertyValue("--report-print-zoom");
+        reportPrintZoomBefore = printArea.style.getPropertyValue("zoom");
     }
 
-    // A4 printable height with 5 mm top/bottom margins, in CSS pixels.
-    const printableHeight = 1080;
+    // Force layout after the print DOM has been restructured.
+    printArea.style.setProperty("zoom", "1");
     const measuredHeight = Math.max(
         printArea.scrollHeight || 0,
         printArea.getBoundingClientRect().height || 0
     );
+
+    // A4 at 96 CSS px/in, less 5 mm top and bottom margins.
+    const printableHeight = 1084;
     const scale = measuredHeight > printableHeight
         ? printableHeight / measuredHeight
         : 1;
 
-    printArea.style.setProperty(
-        "--report-print-zoom",
-        String(Math.max(0.08, Math.min(1, scale)))
-    );
+    printArea.style.setProperty("zoom", String(scale));
 }
 
 function restoreReportPrintZoom() {
     const printArea = document.getElementById("printArea");
     if (printArea) {
         if (reportPrintZoomBefore) {
-            printArea.style.setProperty("--report-print-zoom", reportPrintZoomBefore);
+            printArea.style.setProperty("zoom", reportPrintZoomBefore);
         } else {
-            printArea.style.removeProperty("--report-print-zoom");
+            printArea.style.removeProperty("zoom");
         }
     }
     reportPrintZoomBefore = null;
