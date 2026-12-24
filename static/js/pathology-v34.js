@@ -3071,3 +3071,46 @@ This is a clinical interpretation chart for vitamin D (25OH–VitD) levels, deta
         }
     });
 });
+
+
+/* Automatically fit the complete report onto one A4 sheet. */
+let reportPrintZoomBefore = null;
+
+function fitReportOnSinglePrintedPage() {
+    const printArea = document.getElementById("printArea");
+    if (!printArea) return;
+
+    if (reportPrintZoomBefore === null) {
+        reportPrintZoomBefore = printArea.style.getPropertyValue("--report-print-zoom");
+    }
+
+    // A4 printable height with 5 mm top/bottom margins, in CSS pixels.
+    const printableHeight = 1080;
+    const measuredHeight = Math.max(
+        printArea.scrollHeight || 0,
+        printArea.getBoundingClientRect().height || 0
+    );
+    const scale = measuredHeight > printableHeight
+        ? printableHeight / measuredHeight
+        : 1;
+
+    printArea.style.setProperty(
+        "--report-print-zoom",
+        String(Math.max(0.08, Math.min(1, scale)))
+    );
+}
+
+function restoreReportPrintZoom() {
+    const printArea = document.getElementById("printArea");
+    if (printArea) {
+        if (reportPrintZoomBefore) {
+            printArea.style.setProperty("--report-print-zoom", reportPrintZoomBefore);
+        } else {
+            printArea.style.removeProperty("--report-print-zoom");
+        }
+    }
+    reportPrintZoomBefore = null;
+}
+
+window.addEventListener("beforeprint", fitReportOnSinglePrintedPage);
+window.addEventListener("afterprint", restoreReportPrintZoom);
