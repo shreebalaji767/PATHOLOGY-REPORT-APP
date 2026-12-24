@@ -5361,3 +5361,55 @@ hr, .divider { border-color:#d1d3d5; }
         line-height: 1.15 !important;
     }
 }
+
+
+/* FINAL OVERRIDE: single-sheet pathology report printing.
+   Earlier legacy rules inserted a page break before every investigation.
+   This final block removes those breaks and lets the print script scale the
+   complete report to the printable A4 height. */
+@page {
+    size: A4 portrait;
+    margin: 5mm;
+}
+@media print {
+    html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #printArea, #printArea.print-area, .print-area {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        transform: none !important;
+        zoom: var(--report-print-zoom, 1) !important;
+        transform-origin: top left !important;
+    }
+    #previewSections > .report-section,
+    #previewSections > .report-section + .report-section,
+    #printArea .report-section {
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        margin-top: 0 !important;
+        margin-bottom: 4px !important;
+    }
+    #printArea .report-table tr,
+    #printArea .patient-details-box,
+    #printArea .specimen-box,
+    #printArea .method-box,
+    #printArea .remarks-box {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
