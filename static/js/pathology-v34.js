@@ -1442,6 +1442,32 @@ document.addEventListener("DOMContentLoaded", () => {
             )
         );
 
+        // Do not print patient-detail labels or placeholder dashes when a
+        // corresponding optional field has not been entered.
+        [
+            "previewPatientName",
+            "previewPatientId",
+            "previewAgeGender",
+            "previewDateOfBirth",
+            "previewMobile",
+            "previewSampleId",
+            "previewDoctor",
+            "previewDepartment",
+            "previewReportDate"
+        ].forEach(id => {
+            const valueElement = document.getElementById(id);
+            const row = valueElement?.closest(".patient-row");
+            if (!row) return;
+            const value = String(valueElement.textContent || "").trim();
+            row.style.display = value && value !== "—" && value !== "-" ? "" : "none";
+        });
+
+        const patientDetailsBox = document.querySelector("#printArea > .patient-details-box");
+        if (patientDetailsBox) {
+            const hasPatientDetails = Array.from(patientDetailsBox.querySelectorAll(".patient-row"))
+                .some(row => row.style.display !== "none");
+            patientDetailsBox.style.display = hasPatientDetails ? "" : "none";
+        }
 
         /* =================================================
            SPECIMEN
@@ -1478,14 +1504,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         if (clinicalBox) {
-
-            clinicalBox.style.display =
-                clinicalHistory
-                    ? ""
-                    : "none";
-
+            clinicalBox.style.display = clinicalHistory ? "" : "none";
         }
 
+        // Hide empty specimen/collection rows and the whole specimen panel
+        // when none of its optional details are supplied.
+        const specimenBox = document.getElementById("specimenBox");
+        if (specimenBox) {
+            const specimenRows = Array.from(specimenBox.children);
+            specimenRows.forEach(row => {
+                const value = row.querySelector("span");
+                const text = String(value?.textContent || "").trim();
+                row.style.display = text && text !== "—" && text !== "-" ? "" : "none";
+            });
+            specimenBox.style.display = specimenRows.some(row => row.style.display !== "none") ? "" : "none";
+        }
 
         /* =================================================
            METHOD
