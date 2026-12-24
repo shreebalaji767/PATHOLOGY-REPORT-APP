@@ -1656,7 +1656,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const isBloodGroupTable = section.results.length > 0 &&
                         section.results.every(item => /^Blood Group \(ABO & Rh\)$/i.test(String(item.test || "").trim()));
                     if (isVdrlTable) table.classList.add("vdrl-report-table");
-                    if (isViralScreenTable) table.classList.add("viral-screen-report-table");
+                    if (isViralScreenTable) table.classList.add("viral-screen-report-table", "vdrl-report-table");
                     if (isBloodGroupTable) table.classList.add("blood-group-report-table");
 
 
