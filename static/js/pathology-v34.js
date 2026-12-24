@@ -3093,8 +3093,9 @@ function fitReportOnSinglePrintedPage() {
         printArea.getBoundingClientRect().height || 0
     );
 
-    // A4 at 96 CSS px/in, less 5 mm top and bottom margins.
-    const printableHeight = 1084;
+    // A4 at 96 CSS px/in, less 25 mm header and 20 mm footer areas.
+    // 297 mm page height - 45 mm reserved = about 952 CSS pixels.
+    const printableHeight = 952;
     const scale = measuredHeight > printableHeight
         ? printableHeight / measuredHeight
         : 1;
