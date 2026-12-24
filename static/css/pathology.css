@@ -5369,7 +5369,8 @@ hr, .divider { border-color:#d1d3d5; }
    complete report to the printable A4 height. */
 @page {
     size: A4 portrait;
-    margin: 5mm;
+    /* Reserve clear space for the clinic letterhead and footer/signature. */
+    margin: 25mm 8mm 20mm 8mm;
 }
 @media print {
     html, body {
