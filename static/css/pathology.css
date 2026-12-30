@@ -5604,3 +5604,52 @@ hr, .divider { border-color:#d1d3d5; }
     .template-dropdown-panel { max-height:65vh; }
     .template-option-row { min-height:38px; }
 }
+
+
+/* Test template disclosure dropdown — replaces the native multi-select presentation only. */
+@media screen {
+    .template-dropdown { position:relative; width:100%; }
+    .template-dropdown-trigger {
+        width:100%; min-height:54px; display:flex; align-items:center; justify-content:space-between;
+        gap:12px; padding:9px 12px; border:1px solid #d1d5db; border-radius:8px;
+        background:#fff; color:#1f2937; text-align:left; cursor:pointer;
+        transition:border-color .15s ease,background .15s ease;
+    }
+    .template-dropdown-trigger:hover,.template-dropdown.is-open .template-dropdown-trigger { border-color:#9ca3af; background:#fcfcfd; }
+    .template-trigger-copy { display:flex; flex-direction:column; gap:3px; min-width:0; }
+    .template-trigger-copy strong { font-size:12px; font-weight:700; }
+    .template-trigger-copy small { color:#6b7280; font-size:10px; font-weight:400; }
+    .template-trigger-meta { display:flex; align-items:center; gap:9px; flex-shrink:0; }
+    .template-selected-count { padding:4px 7px; border:1px solid #e5e7eb; border-radius:5px; background:#f8fafc; color:#475569; font-size:10px; font-weight:700; }
+    .template-chevron { color:#6b7280; font-size:18px; line-height:1; transition:transform .15s ease; }
+    .template-dropdown.is-open .template-chevron { transform:rotate(180deg); }
+    .template-dropdown-panel {
+        position:absolute; z-index:80; top:calc(100% + 7px); left:0; right:0;
+        max-height:min(460px,70vh); overflow:hidden; display:flex; flex-direction:column;
+        padding:10px; border:1px solid #e5e7eb; border-radius:9px; background:#fff;
+        box-shadow:0 12px 30px rgba(15,23,42,.12);
+    }
+    .template-dropdown-panel[hidden] { display:none !important; }
+    .template-dropdown-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:2px 2px 9px; }
+    .template-dropdown-heading strong { color:#273444; font-size:12px; }
+    .template-dropdown-heading span,.template-picker-hint { color:#6b7280; font-size:10px; }
+    .template-dropdown-panel .template-search-input { min-height:38px; padding:8px 10px; font-size:12px; }
+    .template-picker-tools { padding:8px 1px; }
+    .template-tool-btn { padding:6px 8px; background:#fff; color:#475569; border-color:#e5e7eb; }
+    .template-tool-btn:hover { background:#f8fafc; }
+    .template-options-list { min-height:0; overflow-y:auto; overscroll-behavior:contain; border-top:1px solid #edf0f2; }
+    .template-option-group { padding:7px 0 3px; }
+    .template-option-group + .template-option-group { border-top:1px solid #f1f3f5; }
+    .template-option-group-title { margin:0; padding:3px 5px 6px; color:#64748b; font-size:10px; font-weight:750; letter-spacing:.04em; text-transform:uppercase; }
+    .template-option-row { display:flex; align-items:center; gap:9px; min-height:34px; padding:6px 7px; border-radius:5px; color:#374151; cursor:pointer; }
+    .template-option-row:hover { background:#f8fafc; }
+    .template-option-row[hidden],.template-option-group[hidden] { display:none !important; }
+    .template-option-row input[type="checkbox"] { width:15px; height:15px; margin:0; flex:0 0 auto; accent-color:#475569; }
+    .template-option-name { font-size:11px; line-height:1.35; }
+    .template-dropdown-trigger:focus-visible,.template-option-row input:focus-visible { outline:2px solid #64748b; outline-offset:2px; }
+    .quick-template-select[hidden] { display:none !important; }
+}
+@media screen and (max-width:750px) {
+    .template-dropdown-panel { max-height:65vh; }
+    .template-option-row { min-height:38px; }
+}
