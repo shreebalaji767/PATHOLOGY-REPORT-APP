@@ -549,56 +549,11 @@
                     </button>
 
                     <div class="quick-template-picker">
-                        <label for="templateDropdownToggle">Choose test templates</label>
-                        <div class="template-dropdown" id="templateDropdown">
-                            <button
-                                type="button"
-                                class="template-dropdown-trigger"
-                                id="templateDropdownToggle"
-                                aria-haspopup="true"
-                                aria-expanded="false"
-                                aria-controls="templateDropdownPanel"
-                            >
-                                <span class="template-trigger-copy">
-                                    <strong>Select investigations</strong>
-                                    <small>Search and choose one or more tests</small>
-                                </span>
-                                <span class="template-trigger-meta">
-                                    <span id="templateSelectionCount" class="template-selected-count" aria-live="polite">0 selected</span>
-                                    <span class="template-chevron" aria-hidden="true">⌄</span>
-                                </span>
-                            </button>
-                            <div class="template-dropdown-panel" id="templateDropdownPanel" hidden>
-                                <div class="template-dropdown-heading">
-                                    <strong>Test catalogue</strong>
-                                    <span>Choose multiple tests</span>
-                                </div>
-                                <input
-                                    id="templateSearchInput"
-                                    class="template-search-input"
-                                    type="search"
-                                    placeholder="Search tests or departments..."
-                                    autocomplete="off"
-                                    aria-label="Search pathology test templates"
-                                >
-                                <div class="template-picker-tools">
-                                    <span class="template-picker-hint">Select tests below</span>
-                                    <div>
-                                        <button type="button" class="template-tool-btn" id="selectVisibleTemplatesBtn">Select visible</button>
-                                        <button type="button" class="template-tool-btn" id="clearTemplateSelectionBtn">Clear</button>
-                                    </div>
-                                </div>
-                                <div class="template-options-list" id="templateOptionsList" role="group" aria-label="Available test templates"></div>
-                            </div>
-                        </div>
+                        <label for="quickTemplateSelect">Select a test template</label>
                         <select
                             id="quickTemplateSelect"
                             class="quick-template-select"
-                            multiple
-                            hidden
-                            aria-hidden="true"
-                            tabindex="-1"
-                            aria-label="Selected pathology report templates"
+                            aria-label="Select one pathology test template"
                         >
                             <option value="">Select a template...</option>
                             <option value="cbc">CBC Template</option>
@@ -1378,7 +1333,7 @@
 </div>
 
 <script
-    src="static/js/pathology-v41.js"
+    src="static/js/pathology-v42.js"
 ></script>
 
 
