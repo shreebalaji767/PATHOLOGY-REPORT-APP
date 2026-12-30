@@ -549,6 +549,606 @@
                     </button>
 
                     <div class="quick-template-picker">
+                        <label for="templateDropdownToggle">Choose test templates</label>
+                        <div class="template-dropdown" id="templateDropdown">
+                            <button
+                                type="button"
+                                class="template-dropdown-trigger"
+                                id="templateDropdownToggle"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-controls="templateDropdownPanel"
+                            >
+                                <span class="template-trigger-copy">
+                                    <strong>Select investigations</strong>
+                                    <small>Search and choose one or more tests</small>
+                                </span>
+                                <span class="template-trigger-meta">
+                                    <span id="templateSelectionCount" class="template-selected-count" aria-live="polite">0 selected</span>
+                                    <span class="template-chevron" aria-hidden="true">⌄</span>
+                                </span>
+                            </button>
+                            <div class="template-dropdown-panel" id="templateDropdownPanel" hidden>
+                                <div class="template-dropdown-heading">
+                                    <strong>Test catalogue</strong>
+                                    <span>Choose multiple tests</span>
+                                </div>
+                                <input
+                                    id="templateSearchInput"
+                                    class="template-search-input"
+                                    type="search"
+                                    placeholder="Search tests or departments..."
+                                    autocomplete="off"
+                                    aria-label="Search pathology test templates"
+                                >
+                                <div class="template-picker-tools">
+                                    <span class="template-picker-hint">Select tests below</span>
+                                    <div>
+                                        <button type="button" class="template-tool-btn" id="selectVisibleTemplatesBtn">Select visible</button>
+                                        <button type="button" class="template-tool-btn" id="clearTemplateSelectionBtn">Clear</button>
+                                    </div>
+                                </div>
+                                <div class="template-options-list" id="templateOptionsList" role="group" aria-label="Available test templates"></div>
+                            </div>
+                        </div>
+                        <select
+                            id="quickTemplateSelect"
+                            class="quick-template-select"
+                            multiple
+                            hidden
+                            aria-hidden="true"
+                            tabindex="-1"
+                            aria-label="Selected pathology report templates"
+                        >
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <!-- =====================================================
+         SEO + METADATA
+    ====================================================== -->
+
+    <meta name="theme-color" content="#f5f6f7">
+    <meta name="description" content="BLSSNVJ21 Pathology Report Creator — browser-based pathology report creation, preview, printing, offline PWA support, and local browser storage.">
+    <meta name="keywords" content="BLSSNVJ21, pathology report creator, pathology report software, pathology laboratory, lab report creator, medical laboratory report, pathology report printing, offline pathology software, Hansi Haryana">
+    <meta name="author" content="BLSSNVJ21">
+    <meta name="publisher" content="BLSSNVJ21">
+    <meta name="application-name" content="BLSSNVJ21 Pathology">
+    <meta name="generator" content="BLSSNVJ21 Pathology Report Creator">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- PWA / mobile metadata -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BLSSNVJ21 Pathology">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BLSSNVJ21 Pathology Report Creator">
+    <meta property="og:description" content="Create, preview and print professional pathology reports with browser-only storage and offline PWA support.">
+    <meta property="og:site_name" content="BLSSNVJ21">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://shreebalaji767.github.io/PATHOLOGY-REPORT-APP/static/icons/icon.svg">
+    <meta property="og:image:alt" content="BLSSNVJ21 Pathology Report Creator logo">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="BLSSNVJ21 Pathology Report Creator">
+    <meta name="twitter:description" content="Browser-based pathology report creation and printing application by BLSSNVJ21.">
+    <meta name="twitter:image" content="https://shreebalaji767.github.io/PATHOLOGY-REPORT-APP/static/icons/icon.svg">
+
+    <link rel="canonical" href="./">
+
+    <!-- Search engine / structured data -->
+    <meta name="category" content="Medical Laboratory Software">
+    <meta name="coverage" content="India">
+    <meta name="geo.region" content="IN-HR">
+    <meta name="geo.placename" content="Hansi, Haryana, India">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "BLSSNVJ21 Pathology Report Creator",
+        "applicationCategory": "MedicalApplication",
+        "applicationSubCategory": "Pathology Laboratory Software",
+        "operatingSystem": "Web Browser",
+        "description": "BLSSNVJ21 browser-based pathology report creation, preview and printing application with offline PWA support and browser-only storage.",
+        "brand": {
+            "@type": "Brand",
+            "name": "BLSSNVJ21"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "BLSSNVJ21",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Hansi",
+                "addressRegion": "Haryana",
+                "addressCountry": "IN"
+            }
+        },
+        "inLanguage": "en-IN",
+        "isAccessibleForFree": true
+    }
+    </script>
+
+    <link rel="manifest" href="static/manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="static/icons/icon.svg">
+    <link rel="apple-touch-icon" href="static/icons/icon.svg">
+
+    <title>BLSSNVJ21 Pathology Report Creator | Pathology Laboratory Software</title>
+
+    <link
+        rel="stylesheet"
+        href="static/css/pathology.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         TOP APPLICATION BAR
+    ====================================================== -->
+
+    <header class="topbar no-print">
+
+        <div class="brand-area">
+
+            <a
+                href="./"
+                class="brand-logo"
+                aria-label="Refresh Pathology Report Creator"
+                title="Refresh page"
+            >
+                <img
+                    src="static/icons/icon.svg"
+                    alt="Hospital Logo"
+                >
+            </a>
+
+            <div class="brand-text">
+
+                <div class="brand-title">
+                    blssnvj21
+                </div>
+
+                <div class="brand-subtitle">
+                    Pathology Report Creator
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="top-actions">
+            <div class="split-button" id="reportActionsSplit">
+                <button type="button" class="btn btn-secondary split-button-main" id="newReportBtn"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="reportActionsMenu">
+                    + New Report
+                </button>
+                <button type="button" class="btn btn-secondary split-button-toggle" id="reportActionsToggle"
+                    aria-label="Show report actions" aria-haspopup="true" aria-expanded="false"
+                    aria-controls="reportActionsMenu">
+                    <span aria-hidden="true">▾</span>
+                </button>
+                <div class="split-button-menu" id="reportActionsMenu" role="menu" hidden>
+                    <button type="button" class="split-menu-item" id="previewBtn" role="menuitem">Preview</button>
+                    <button type="button" class="split-menu-item" id="saveDraftBtn" role="menuitem">Save Draft</button>
+                    <button type="button" class="split-menu-item" id="saveReportBtn" role="menuitem">Save Report</button>
+                    <button type="button" class="split-menu-item" id="savedReportsBtn" role="menuitem">Saved Reports</button>
+                    <button type="button" class="split-menu-item" id="installAppBtn" role="menuitem" hidden>Install App</button>
+                    <button type="button" class="split-menu-item" id="printBtn" role="menuitem">Print Report</button>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         WORKSPACE
+    ====================================================== -->
+
+    <main class="workspace">
+        <!-- =================================================
+             EDITOR
+        ================================================== -->
+
+        <section class="editor-panel no-print">
+
+
+            <!-- =================================================
+                 PATIENT INFORMATION
+            ================================================== -->
+
+            <div class="panel-card">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>
+                            Patient Information
+                        </h2>
+
+                        <p>
+                            Enter patient and registration details
+                        </p>
+
+                    </div>
+
+                    <span class="section-number">
+                        01
+                    </span>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group span-2">
+
+                        <label for="patientName">
+                            Patient Name
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="patientName"
+                            placeholder="Patient full name"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="patientId">
+                            UHID / Patient ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="patientId"
+                            placeholder="e.g. U-14764/2026"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="sampleId">
+                            Sample / Lab No.
+                        </label>
+
+                        <input
+                            type="text"
+                            id="sampleId"
+                            placeholder="e.g. LAB-000125"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input
+                            type="text"
+                            id="age"
+                            placeholder="e.g. 42 Years"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="dateOfBirth">
+                            Date of Birth
+                            <small>(Optional)</small>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dateOfBirth"
+                            autocomplete="off"
+                            aria-describedby="ageCalculationHint"
+                        >
+                        <small id="ageCalculationHint" class="field-hint">Age is calculated automatically when DOB is entered.</small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender">
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="mobile">
+                            Mobile
+                        </label>
+
+                        <input
+                            type="text"
+                            id="mobile"
+                            placeholder="Mobile number"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="refDoctor">
+                            Referred By
+                        </label>
+
+                        <input
+                            type="text"
+                            id="refDoctor"
+                            placeholder="Doctor name"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="department">
+                            Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="department"
+                            placeholder="OPD / IPD / Emergency"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="collectionDate">
+                            Sample Collection Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="collectionDate"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="collectionTime">
+                            Collection Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="collectionTime"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reportDate">
+                            Report Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="reportDate"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reportTime">
+                            Report Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="reportTime"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REPORT INFORMATION
+            ================================================== -->
+
+            <div class="panel-card">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>
+                            Report Information
+                        </h2>
+
+                        <p>
+                            Configure specimen and clinical information
+                        </p>
+
+                    </div>
+
+                    <span class="section-number">
+                        02
+                    </span>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="specimen">
+                            Specimen
+                        </label>
+
+                        <input
+                            type="text"
+                            id="specimen"
+                            placeholder="Blood / Serum / Urine"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="clinicalHistory">
+                            Clinical History
+                        </label>
+
+                        <input
+                            type="text"
+                            id="clinicalHistory"
+                            placeholder="Clinical information"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group span-2">
+
+                        <label for="method">
+                            Method / Technique
+                        </label>
+
+                        <input
+                            type="text"
+                            id="method"
+                            placeholder="Optional methodology"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REPORT SECTIONS
+            ================================================== -->
+
+            <div class="panel-card">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>
+                            Report Sections & Results
+                        </h2>
+
+                        <p>
+                            Add optional centered headings and investigations
+                        </p>
+
+                    </div>
+
+                    <span class="section-number">
+                        03
+                    </span>
+
+                </div>
+
+
+                <div class="section-toolbar">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="addSectionBtn"
+                    >
+                        + Add Section
+                    </button>
+
+                    <div class="quick-template-picker">
                         <label for="templateSearchInput">Find a test template</label>
                         <input
                             id="templateSearchInput"
@@ -1351,7 +1951,7 @@
 </div>
 
 <script
-    src="static/js/pathology-v39.js"
+    src="static/js/pathology-v40.js"
 ></script>
 
 
