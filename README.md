@@ -18,7 +18,7 @@ The site is designed for GitHub Pages project hosting under the `/PATHOLOGY-REPO
 - Test values, units, reference ranges, result flags and remarks
 - Live report generation and preview
 - US Letter portrait print layout
-- Quick templates: CBC; glucose (fasting, 2-hour post-prandial and random); HIV 1 & 2 screening; anti-HCV screening; HBsAg screening; OGTT; calcium; vitamin B12; vitamin D; LFT; KFT; lipid profile; thyroid profile; urine routine/microscopy; blood group; VDRL; Widal test (O, H, AH and BH titres); ESR; HbA1c; peripheral smear; reticulocyte count; coagulation profile; malaria testing; iron profile and ferritin; electrolytes and minerals; amylase and lipase; CRP and autoimmune screening; dengue profile; pregnancy tests; stool, semen and CSF examinations; urine microalbumin and cultures; H. pylori; PSA; reproductive hormones; cortisol; cardiac markers; D-dimer; and additional individual chemistry tests
+- Quick templates: broad routine and specialist catalogue across haematology, clinical pathology, biochemistry, serology, immunology, microbiology, endocrinology, histopathology, cytopathology, body-fluid analysis, coagulation, special chemistry, molecular diagnostics, tumour markers, toxicology and transfusion medicine. Template catalogue is extensible; laboratory-specific reference intervals and validated methods must be configured locally.
 - Interpretation and report remarks
 
 ### Actions and workflow
