@@ -18,7 +18,7 @@ The site is designed for GitHub Pages project hosting under the `/PATHOLOGY-REPO
 - Test values, units, reference ranges, result flags and remarks
 - Live report generation and preview
 - US Letter portrait print layout
-- Quick templates: CBC; glucose (fasting, 2-hour post-prandial and random); HIV 1 & 2 screening; anti-HCV screening; HBsAg screening; OGTT; calcium; vitamin B12; vitamin D; LFT; KFT; lipid profile; thyroid profile; urine routine/microscopy; blood group; and VDRL
+- Quick templates: CBC; glucose (fasting, 2-hour post-prandial and random); HIV 1 & 2 screening; anti-HCV screening; HBsAg screening; OGTT; calcium; vitamin B12; vitamin D; LFT; KFT; lipid profile; thyroid profile; urine routine/microscopy; blood group; VDRL; and Widal test (O, H, AH and BH titres)
 - Interpretation and report remarks
 
 ### Actions and workflow
