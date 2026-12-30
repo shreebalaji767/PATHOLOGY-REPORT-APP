@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#303336">
+  <meta name="theme-color" content="#12384e">
   <meta name="description" content="Create, preview and print professional pathology reports with BLSSNVJ21 Pathology Report Creator.">
   <title>BLSSNVJ21 Pathology | Report Creator</title>
   <link rel="icon" type="image/svg+xml" href="static/icons/icon.svg">
@@ -74,7 +74,26 @@
     .footer{padding-top:26px}
     @media(max-width:700px){.nav{gap:10px}.hero{border-radius:14px}.feature{padding:18px}.trust{padding:18px 4px}}
 
-  </style>
+  
+    /* Cohesive laboratory identity shared with the report workspace. */
+    :root{--navy:#12384e;--teal:#167e7c;--ink:#18313e;--muted:#657b86;--line:#dce7e9;--wash:#f2f7f8}
+    body{background:radial-gradient(ellipse at 8% 0%,#167e7c0d,transparent 32rem),var(--wash);color:var(--ink)}
+    .nav{padding:18px 0}
+    .brand img{padding:5px;background:#e4f1f0;border-radius:13px}
+    .nav-link{color:#365461}
+    .btn{background:linear-gradient(135deg,#176c76,#16867c);border-color:#167e7c;color:#fff;box-shadow:0 8px 18px #167e7c25}
+    .btn:hover{background:linear-gradient(135deg,#125b67,#116e68);color:#fff;box-shadow:0 12px 24px #167e7c30}
+    .btn.secondary,.hero .secondary{background:#ffffff12;color:#fff;border-color:#ffffff42;box-shadow:none}
+    .hero{background:radial-gradient(circle at 85% 18%,#ffffff14,transparent 15rem),linear-gradient(112deg,#12384e 0%,#165765 62%,#167e7c 100%);box-shadow:0 18px 42px #12384e20}
+    .eyebrow{color:#bcece4}.eyebrow i{background:#83e1c8}
+    .report-mark,.feature-icon{background:#e6f5f2;color:#147b73}
+    .mini-row:first-child{background:#edf7f5}
+    .check{background:#e3f5ef;color:#147b73}
+    .feature{box-shadow:0 5px 20px #12384e08;border-color:#dce7e9}
+    .feature:hover{box-shadow:0 12px 28px #12384e12}
+    .cta{background:#e7f3f1;border-color:#d0e8e3}
+    @media(max-width:700px){.nav{padding:14px 0}.hero{box-shadow:0 10px 25px #12384e18}}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -89,9 +108,9 @@
     <main>
       <section class="hero">
         <div>
-          <div class="eyebrow"><i></i> Simple laboratory workflow</div>
+          <div class="eyebrow"><i></i> A smarter laboratory workspace</div>
           <h1>Pathology reports, made simpler.</h1>
-          <p>Create clear, professional laboratory reports in one workspace. Enter patient details, add your investigations, preview the layout and print when ready.</p>
+          <p>Create polished laboratory reports in one focused workspace. Search 230+ test templates, enter patient details, review the live preview and print when ready.</p>
           <div class="actions">
             <a class="btn" href="app.html">Launch Report Creator <span aria-hidden="true">→</span></a>
             <a class="btn secondary" href="#features">Explore features</a>
@@ -114,8 +133,8 @@
       </section>
       <div class="trust" aria-label="Application highlights">
         <span><i class="check">✓</i> Report preview and printing</span>
-        <span><i class="check">✓</i> Multiple investigations</span>
-        <span><i class="check">✓</i> Browser-based draft storage</span>
+        <span><i class="check">✓</i> 230+ searchable test templates</span>
+        <span><i class="check">✓</i> Offline-ready browser workspace</span>
       </div>
       <section class="section" id="features">
         <div class="section-head"><h2>Everything you need to prepare a report</h2><p>A focused workspace for everyday laboratory reporting, with a clear flow from patient details to the final printed report.</p></div>
