@@ -551,12 +551,30 @@
                     </button>
 
                     <div class="quick-template-picker">
-                        <label for="quickTemplateSelect">Add a Template</label>
+                        <label for="templateSearchInput">Find a test template</label>
+                        <input
+                            id="templateSearchInput"
+                            class="template-search-input"
+                            type="search"
+                            placeholder="Search 230+ templates or departments..."
+                            autocomplete="off"
+                            aria-label="Search pathology test templates"
+                        >
+                        <div class="template-picker-tools">
+                            <span id="templateSelectionCount" aria-live="polite">0 selected</span>
+                            <div>
+                                <button type="button" class="template-tool-btn" id="selectVisibleTemplatesBtn">Select visible</button>
+                                <button type="button" class="template-tool-btn" id="clearTemplateSelectionBtn">Clear</button>
+                            </div>
+                        </div>
+                        <label for="quickTemplateSelect">Choose one or more tests (Ctrl / Cmd + click)</label>
                         <select
                             id="quickTemplateSelect"
                             class="quick-template-select"
-                            aria-label="Choose a pathology report template"
-                            title="Choose a report template"
+                            multiple
+                            size="9"
+                            aria-label="Choose one or more pathology report templates"
+                            title="Choose one or more report templates"
                         >
                             <option value="">Select a template...</option>
                             <option value="cbc">CBC Template</option>
@@ -1335,7 +1353,7 @@
 </div>
 
 <script
-    src="static/js/pathology-v37.js"
+    src="static/js/pathology-v38.js"
 ></script>
 
 
